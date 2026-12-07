@@ -654,6 +654,18 @@ fn allowed_target_dir(dir: &str) -> &'static str {
     }
 }
 
+fn iris_properties_with_shaderpack(properties: &str, shader_zip: &str) -> String {
+    let mut lines: Vec<String> = properties.lines().map(str::to_owned).collect();
+    for (key, value) in [("enableShaders=", "enableShaders=true"), ("shaderPack=", &format!("shaderPack={shader_zip}"))] {
+        if let Some(line) = lines.iter_mut().find(|line| line.starts_with(key)) {
+            if key != "shaderPack=" || line == key { *line = value.to_owned(); }
+        } else {
+            lines.push(value.to_owned());
+        }
+    }
+    format!("{}\n", lines.join("\n"))
+}
+
 /// Strictly synchronizes `mods/`, `shaderpacks/`, and `resourcepacks/` against the active profile.
 /// - Removes any unmanaged `.jar`/file (and legacy `mods/custom/`) so profile switches (`High <-> Low-End`)
 ///   never leave orphan mods or cause conflicts, and players cannot inject external mods.
@@ -720,6 +732,18 @@ pub fn sync_profile_directories(
         }
     }
 
+    if let Some(shader_zip) = selected.iter().find(|entry| entry.target_dir == "shaderpacks" && entry.filename.ends_with(".zip")).map(|entry| entry.filename.as_str()) {
+        let path = game_dir.join("config/iris.properties");
+        ensure_dir(path.parent().unwrap_or(game_dir))?;
+        let properties = match std::fs::read_to_string(&path) {
+            Ok(properties) => properties,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => String::new(),
+            Err(error) => return Err(format!("No se pudo leer {}: {}", path.display(), error)),
+        };
+        std::fs::write(&path, iris_properties_with_shaderpack(&properties, shader_zip))
+            .map_err(|error| format!("No se pudo escribir {}: {}", path.display(), error))?;
+    }
+
     Ok(())
 }
 
@@ -741,6 +765,18 @@ mod tests {
         });
         assert!(!mojang_library_allowed(&osx_only, "linux", "x86_64"));
         assert!(mojang_library_allowed(&osx_only, "osx", "x86_64"));
+    }
+
+    #[test]
+    fn activates_shaderpack_in_iris_properties_when_empty() {
+        let root = std::env::temp_dir().join(format!("nexus-iris-test-{}", std::process::id())); let game = root.join("instance"); let cache = root.join("mod_cache");
+        let _ = std::fs::remove_dir_all(&root); std::fs::create_dir_all(game.join("config")).unwrap();
+        std::fs::write(game.join("config/iris.properties"), "shaderPack=\n").unwrap();
+        let shader = ModEntry { filename: "ComplementaryReimagined_r5.10.1.zip".into(), url: "".into(), sha256: "".into(), layer: "high".into(), target_dir: "shaderpacks".into() };
+        sync_profile_directories(&game, &cache, &[shader]).unwrap();
+        let properties = std::fs::read_to_string(game.join("config/iris.properties")).unwrap();
+        assert!(properties.contains("shaderPack=ComplementaryReimagined_r5.10.1.zip") && properties.contains("enableShaders=true"));
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     #[test]
