@@ -3,9 +3,9 @@
   "fabric_loader": "0.20.1",
   "mods": [
     {
-      "filename": "nexus_core-0.0.1.jar",
-      "url": "https://github.com/RCarrascoO/nexus_launcher/releases/latest/download/nexus_core-0.0.1.jar",
-      "sha256": "181af4a99bbfbda5e541a7e7b749536712d36a161c8e5a84415c9f3ae830a2dc",
+      "filename": "nexus_core-0.0.2.jar",
+      "url": "https://github.com/RCarrascoO/nexus_launcher/releases/latest/download/nexus_core-0.0.2.jar",
+      "sha256": "b1c18649f2807d5a2788df99f5bad5c298d0a6d00590b66befb67bc8d052eca1",
       "layer": "core",
       "target_dir": "mods"
     },

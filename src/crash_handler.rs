@@ -58,7 +58,7 @@ pub fn diagnose_minecraft_crash(exit_code: i32, log_tail: &[String]) -> CrashDia
         return CrashDiagnosis {
             title: "Conflicto de mods detectado".to_string(),
             summary: "Fabric encontró mods incompatibles o dependencias faltantes.".to_string(),
-            suggestion: "Revisa o retira los mods añadidos en mods/custom/ y vuelve a intentarlo.".to_string(),
+            suggestion: "Usa 'Reparar caché' en Perfiles o cambia a otro perfil y vuelve a intentarlo.".to_string(),
             log_excerpt,
         };
     }

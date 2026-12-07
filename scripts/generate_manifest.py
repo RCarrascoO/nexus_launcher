@@ -17,7 +17,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 DEFAULT_MODRINTH_PROFILE = Path.home() / ".local/share/ModrinthApp/profiles/Fabulously Optimized"
-DEFAULT_NEXUS_CORE = Path("/mnt/Files/Proyectos/nexus_core/build/libs/nexus_core-0.0.1.jar")
+DEFAULT_NEXUS_CORE = Path("/mnt/Files/Proyectos/nexus_core/build/libs/nexus_core-0.0.2.jar")
 DEFAULT_BASE_URL = "https://github.com/RCarrascoO/nexus_launcher/releases/latest/download"
 MODRINTH_BATCH_API = "https://api.modrinth.com/v2/version_files"
 MC_VERSION = "26.1.2"
