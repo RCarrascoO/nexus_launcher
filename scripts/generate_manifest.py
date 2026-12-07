@@ -89,11 +89,11 @@ MEDIUM_PREFIXES = (
     "shouldersurfing",
     "punchy",
     "touch_n_motion",
+    "distanthorizons",
 )
 
 HIGH_PREFIXES = (
-    # Heavy GPU/LOD tier: Distant Horizons + Iris Shaders
-    "distanthorizons",
+    # GPU/LOD tier: Iris + ComplementaryReimagined shaders
     "iris",
 )
 

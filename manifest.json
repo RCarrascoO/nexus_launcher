@@ -209,7 +209,7 @@
       "filename": "DistantHorizons-3.4.0-26.1.2-fabric-neoforge.jar",
       "url": "https://cdn.modrinth.com/data/uCdwusMi/versions/tj7Cuml4/DistantHorizons-3.4.0-26.1.2-fabric-neoforge.jar",
       "sha256": "3852608481ca847e57dbe728689c292c648b4ce42edf1b4decac81ac1cf3f6fc",
-      "layer": "high",
+      "layer": "medium",
       "target_dir": "mods"
     },
     {
