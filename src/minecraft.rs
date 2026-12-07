@@ -744,6 +744,62 @@ pub fn sync_profile_directories(
             .map_err(|error| format!("No se pudo escribir {}: {}", path.display(), error))?;
     }
 
+    let mut packs = vec!["vanilla".to_string()];
+    let preferred = [
+        "FA+Player-v1.1.zip",
+        "§6Immersive§8_§6Interfaces§8.zip",
+        "SodiumTranslations.zip",
+        "Mod Menu Helper.zip",
+        "LowOnFire v26.2§8.zip",
+        "Enchantment Outlines.zip",
+        "Fancy Crops v1.3.zip",
+        "Better Lanterns v1.3.2 - 26.1.zip",
+        "FreshAnimations_v1.11.2_26.1+.zip",
+    ];
+    let resourcepacks: Vec<&ModEntry> = selected
+        .iter()
+        .filter(|entry| entry.target_dir == "resourcepacks")
+        .collect();
+
+    for filename in preferred {
+        if resourcepacks.iter().any(|entry| entry.filename == filename) {
+            packs.push(format!("file/{filename}"));
+        }
+        if filename == "Mod Menu Helper.zip"
+            && selected.iter().any(|entry| entry.filename.to_lowercase().starts_with("continuity")) {
+            packs.push("continuity:glass_pane_culling_fix".to_string());
+            packs.push("continuity:default".to_string());
+        }
+    }
+    for entry in &resourcepacks {
+        let pack = format!("file/{}", entry.filename);
+        if !packs.contains(&pack) {
+            packs.push(pack);
+        }
+    }
+    if selected.iter().any(|entry| entry.filename.to_lowercase().starts_with("punchy")) {
+        packs.push("punchy:punchy".to_string());
+    }
+
+    let options_path = game_dir.join("options.txt");
+    let options = match std::fs::read_to_string(&options_path) {
+        Ok(options) => options,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => String::new(),
+        Err(error) => return Err(format!("No se pudo leer {}: {}", options_path.display(), error)),
+    };
+    let resourcepacks_line = format!("resourcePacks:{}", serde_json::to_string(&packs).unwrap());
+    let mut lines: Vec<String> = options.lines().map(str::to_owned).collect();
+    if let Some(line) = lines.iter_mut().find(|line| line.starts_with("resourcePacks:")) {
+        *line = resourcepacks_line;
+    } else {
+        lines.push(resourcepacks_line);
+    }
+    if !lines.iter().any(|line| line.starts_with("incompatibleResourcePacks:")) {
+        lines.push("incompatibleResourcePacks:[]".to_string());
+    }
+    std::fs::write(&options_path, format!("{}\n", lines.join("\n")))
+        .map_err(|error| format!("No se pudo escribir {}: {}", options_path.display(), error))?;
+
     Ok(())
 }
 
@@ -776,6 +832,31 @@ mod tests {
         sync_profile_directories(&game, &cache, &[shader]).unwrap();
         let properties = std::fs::read_to_string(game.join("config/iris.properties")).unwrap();
         assert!(properties.contains("shaderPack=ComplementaryReimagined_r5.10.1.zip") && properties.contains("enableShaders=true"));
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn activates_resourcepacks_in_options_txt_for_profile() {
+        let root = std::env::temp_dir().join(format!("nexus-resourcepacks-test-{}", std::process::id()));
+        let game = root.join("instance");
+        let cache = root.join("mod_cache");
+        let manifest = crate::manifest::default_manifest();
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(&game).unwrap();
+
+        for profile in [crate::config::ProfileTier::Medium, crate::config::ProfileTier::High] {
+            let selected = crate::manifest::select_mods_for_profile(&manifest, profile);
+            sync_profile_directories(&game, &cache, &selected).unwrap();
+            let options = std::fs::read_to_string(game.join("options.txt")).unwrap();
+            assert!(options.contains("file/FreshAnimations_v1.11.2_26.1+.zip"));
+            assert!(options.contains("continuity:default"));
+        }
+
+        let selected = crate::manifest::select_mods_for_profile(&manifest, crate::config::ProfileTier::LowEnd);
+        sync_profile_directories(&game, &cache, &selected).unwrap();
+        let options = std::fs::read_to_string(game.join("options.txt")).unwrap();
+        assert!(options.contains("resourcePacks:[\"vanilla\"]"));
+
         let _ = std::fs::remove_dir_all(&root);
     }
 

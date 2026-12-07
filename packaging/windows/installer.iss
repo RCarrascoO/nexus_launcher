@@ -1,7 +1,7 @@
 ; Inno Setup 6 installer for Nexus Launcher
 
 #define MyAppName "Nexus Launcher"
-#define MyAppVersion "0.2.1"
+#define MyAppVersion "0.2.2"
 #define MyAppPublisher "RCarrascoO"
 #define MyAppURL "https://github.com/RCarrascoO/nexus_launcher"
 #define MyAppExeName "nexus_launcher.exe"
