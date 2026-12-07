@@ -143,7 +143,7 @@ fn extract_zip(archive: &Path, dest: &Path) -> Result<(), String> {
     let file = std::fs::File::open(archive).map_err(|e| format!("failed to open {}: {e}", archive.display()))?;
     let mut zip = zip::ZipArchive::new(file).map_err(|e| format!("failed to open {}: {e}", archive.display()))?;
     for index in 0..zip.len() {
-        let mut entry = zip.by_index(&index).map_err(|e| format!("failed to read {}: {e}", archive.display()))?;
+        let mut entry = zip.by_index(index).map_err(|e| format!("failed to read {}: {e}", archive.display()))?;
         if entry.is_dir() {
             continue;
         }

@@ -69,7 +69,6 @@ MEDIUM_PREFIXES = (
     "item_descriptions",
     "bettermounthud",
     "travelerstitles",
-    "fieldguide",
     "zoomify",
     "continuity",
     "optigui",
@@ -79,11 +78,7 @@ MEDIUM_PREFIXES = (
     "controlify",
     "spatial-gui",
     "polytone",
-)
-
-HIGH_PREFIXES = (
-    "distanthorizons",
-    "iris",
+    # Immersion & lightweight visuals (moved from High so Medium is a true middle tier)
     "bettergrassify",
     "coolrain",
     "visuality",
@@ -94,6 +89,12 @@ HIGH_PREFIXES = (
     "shouldersurfing",
     "punchy",
     "touch_n_motion",
+)
+
+HIGH_PREFIXES = (
+    # Heavy GPU/LOD tier: Distant Horizons + Iris Shaders
+    "distanthorizons",
+    "iris",
 )
 
 MEDIUM_RESOURCEPACK_KEYWORDS = (
@@ -154,11 +155,9 @@ def classify_mod(filename: str) -> str | None:
     return "core"
 
 
-def classify_resourcepack(filename: str) -> str:
-    low = filename.lower()
-    if any(k in low for k in MEDIUM_RESOURCEPACK_KEYWORDS):
-        return "medium"
-    return "high"
+def classify_resourcepack(_filename: str) -> str:
+    # All resourcepacks are lightweight visual enhancements -> included from Medium upwards
+    return "medium"
 
 
 def build_manifest(profile_dir: Path, nexus_core_jar: Path | None, base_url: str) -> tuple[dict, list[Path]]:

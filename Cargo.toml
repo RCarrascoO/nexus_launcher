@@ -1,6 +1,6 @@
 [package]
 name = "nexus_launcher"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 authors = ["RCarrascoO"]
 description = "Launcher multiplataforma (Windows + Linux) para Nexus Cross Worlds 2"
@@ -15,8 +15,6 @@ futures-util = "0.3"
 sha1 = "0.10"
 sha2 = "0.10"
 md-5 = "0.10"
-flate2 = "1.0"
-tar = "0.4"
 rodio = { version = "0.19", default-features = false }
 sysinfo = { version = "0.32", default-features = false, features = ["system"] }
 open = "5.3"
@@ -27,6 +25,8 @@ zip = { version = "2.2", default-features = false, features = ["deflate"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 slint = { version = "1.18", features = ["renderer-skia"] }
+flate2 = "1.0"
+tar = "0.4"
 
 [build-dependencies]
 slint-build = "1.18"

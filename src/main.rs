@@ -6,6 +6,7 @@ mod downloader;
 mod java;
 mod manifest;
 mod minecraft;
+mod updater;
 
 use std::cell::RefCell;
 use std::path::Path;
@@ -23,6 +24,7 @@ use crate::config::{
 use crate::cosmic_bg::CosmicBg;
 use crate::manifest::{RemoteNews, default_news, fetch_manifest, fetch_news};
 use crate::minecraft::{LaunchOutcome, LaunchProgress, prepare_and_launch};
+use crate::updater::{UpdateInfo, apply_update, check_for_update};
 
 slint::include_modules!();
 
@@ -173,16 +175,29 @@ fn main() -> Result<(), slint::PlatformError> {
         });
     }
 
-    // Initial async news refresh
+    // Initial async news refresh & silent auto-update check
+    let pending_update: Arc<Mutex<Option<UpdateInfo>>> = Arc::new(Mutex::new(None));
     {
         let app_weak = app.as_weak();
         let url = cfg.lock().unwrap().news_url.clone();
+        let upd_store = pending_update.clone();
         rt.spawn(async move {
             if let Ok(client) = downloader::build_http_client() {
                 let news = fetch_news(&client, &url).await;
+                let upd = check_for_update(&client).await.ok().flatten();
+                if let Some(ref info) = upd {
+                    *upd_store.lock().unwrap() = Some(info.clone());
+                }
                 let _ = slint::invoke_from_event_loop(move || {
                     if let Some(a) = app_weak.upgrade() {
                         apply_news_to_ui(&a, &news);
+                        if let Some(info) = upd {
+                            a.set_update_available(info.latest_version.clone().into());
+                            a.set_update_status(
+                                format!("Nueva versión {} lista para instalar", info.latest_version)
+                                    .into(),
+                            );
+                        }
                     }
                 });
             }
@@ -374,6 +389,90 @@ fn main() -> Result<(), slint::PlatformError> {
                         }
                     });
                 }
+            });
+        });
+    }
+
+    {
+        let rt_ref = rt.clone();
+        let upd_store = pending_update.clone();
+        let app_weak = app.as_weak();
+        app.on_check_update_clicked(move || {
+            if let Some(a) = app_weak.upgrade() {
+                a.set_update_busy(true);
+                a.set_update_status("Buscando actualizaciones en GitHub...".into());
+            }
+            let weak = app_weak.clone();
+            let store = upd_store.clone();
+            rt_ref.spawn(async move {
+                let res = match downloader::build_http_client() {
+                    Ok(c) => check_for_update(&c).await,
+                    Err(e) => Err(e),
+                };
+                let _ = slint::invoke_from_event_loop(move || {
+                    if let Some(a) = weak.upgrade() {
+                        a.set_update_busy(false);
+                        match res {
+                            Ok(Some(info)) => {
+                                *store.lock().unwrap() = Some(info.clone());
+                                a.set_update_available(info.latest_version.clone().into());
+                                a.set_update_status(
+                                    format!(
+                                        "Nueva versión {} lista para instalar",
+                                        info.latest_version
+                                    )
+                                    .into(),
+                                );
+                            }
+                            Ok(None) => {
+                                a.set_update_available("".into());
+                                a.set_update_status(
+                                    "Al día · Tienes la última versión instalada".into(),
+                                );
+                            }
+                            Err(e) => {
+                                a.set_update_status(format!("Aviso: {}", e).into());
+                            }
+                        }
+                    }
+                });
+            });
+        });
+    }
+
+    {
+        let rt_ref = rt.clone();
+        let upd_store = pending_update.clone();
+        let app_weak = app.as_weak();
+        app.on_apply_update_clicked(move || {
+            let Some(info) = upd_store.lock().unwrap().clone() else {
+                return;
+            };
+            if let Some(a) = app_weak.upgrade() {
+                a.set_update_busy(true);
+                a.set_update_status(format!("Descargando {}...", info.latest_version).into());
+            }
+            let weak = app_weak.clone();
+            rt_ref.spawn(async move {
+                let res = match downloader::build_http_client() {
+                    Ok(c) => apply_update(&c, &info).await,
+                    Err(e) => Err(e),
+                };
+                let _ = slint::invoke_from_event_loop(move || {
+                    if let Some(a) = weak.upgrade() {
+                        a.set_update_busy(false);
+                        match res {
+                            Ok(msg) => {
+                                a.set_update_available("".into());
+                                a.set_update_status(msg.clone().into());
+                                a.set_status_text(msg.into());
+                            }
+                            Err(e) => {
+                                a.set_update_status(format!("Error al actualizar: {}", e).into());
+                            }
+                        }
+                    }
+                });
             });
         });
     }

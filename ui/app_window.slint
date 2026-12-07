@@ -9,6 +9,7 @@ export { NewsItemUi }
 
 export component AppWindow inherits Window {
     title: "Nexus Cross Worlds 2 — Launcher";
+    icon: @image-url("../assets/nexus-logo-256.png");
     min-width: 920px;
     min-height: 580px;
     preferred-width: 1080px;
@@ -33,6 +34,9 @@ export component AppWindow inherits Window {
     in-out property <bool> is-busy: false;
     in-out property <bool> is-running-mc: false;
     in-out property <string> error-banner: "";
+    in-out property <string> update-available: "";
+    in-out property <string> update-status: "Al día · Nunca te interrumpe al jugar";
+    in-out property <bool> update-busy: false;
     in-out property <image> cosmic-bg-frame;
 
     in-out property <string> chapter-title: "Capítulo Actual — Nexus Cross Worlds 2";
@@ -58,6 +62,8 @@ export component AppWindow inherits Window {
     callback open-data-dir();
     callback open-crash-log();
     callback refresh-news();
+    callback check-update-clicked();
+    callback apply-update-clicked();
 
     HorizontalLayout {
         // Left Navigation Rail (84px)
@@ -75,19 +81,16 @@ export component AppWindow inherits Window {
                 VerticalLayout {
                     spacing: 10px;
 
-                    // Nexus Emblem (Deep Blue gradient)
+                    // Nexus Logo
                     Rectangle {
-                        height: 52px;
-                        border-radius: 16px;
-                        background: @linear-gradient(135deg, #2B7FFF 0%, #12336B 100%);
-                        Text {
-                            text: "NX";
-                            font-family: Theme.font-display;
-                            font-size: 20px;
-                            font-weight: 700;
-                            color: #F0F4F8;
-                            horizontal-alignment: center;
-                            vertical-alignment: center;
+                        height: 54px;
+                        border-radius: 14px;
+                        clip: true;
+                        Image {
+                            width: 100%;
+                            height: 100%;
+                            source: @image-url("../assets/nexus-logo-256.png");
+                            image-fit: contain;
                         }
                     }
 
@@ -109,7 +112,7 @@ export component AppWindow inherits Window {
                         border-radius: Theme.radius-pill;
                         background: Theme.surface-elevated;
                         Text {
-                            text: "v0.1.0";
+                            text: "v0.2.0";
                             color: Theme.on-surface-muted;
                             font-size: 10px;
                             font-weight: 700;
@@ -138,12 +141,15 @@ export component AppWindow inherits Window {
                     is-busy: root.is-busy;
                     is-running-mc: root.is-running-mc;
                     error-banner: root.error-banner;
+                    update-available: root.update-available;
+                    update-busy: root.update-busy;
                     cosmic-bg-frame: root.cosmic-bg-frame;
                     play-clicked => { root.play-clicked(); }
                     nickname-changed(n) => { root.nickname-changed(n); }
                     profile-changed(p) => { root.profile-changed(p); }
                     music-volume-changed(v) => { root.music-volume-changed(v); }
                     music-mute-toggled(m) => { root.music-mute-toggled(m); }
+                    apply-update-clicked => { root.apply-update-clicked(); }
                 }
 
                 if root.active-tab == 1 : ProfilesView {
@@ -171,9 +177,14 @@ export component AppWindow inherits Window {
                 if root.active-tab == 3 : SettingsView {
                     dark-mode <=> root.dark-mode;
                     data-dir-path: root.data-dir-path;
+                    update-available: root.update-available;
+                    update-status: root.update-status;
+                    update-busy: root.update-busy;
                     theme-toggled(d) => { root.theme-toggled(d); }
                     open-data-dir => { root.open-data-dir(); }
                     open-crash-log => { root.open-crash-log(); }
+                    check-update-clicked => { root.check-update-clicked(); }
+                    apply-update-clicked => { root.apply-update-clicked(); }
                 }
             }
         }

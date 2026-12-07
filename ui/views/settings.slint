@@ -4,11 +4,17 @@ import { SaneCard, PillButton } from "../components.slint";
 export component SettingsView inherits VerticalLayout {
     in-out property <bool> dark-mode;
     in property <string> data-dir-path;
+    in property <string> update-available;
+    in property <string> update-status;
+    in property <bool> update-busy;
 
     callback theme-toggled(bool);
     callback open-data-dir();
     callback open-crash-log();
+    callback check-update-clicked();
+    callback apply-update-clicked();
 
+    alignment: start;
     spacing: 14px;
 
     Text {
@@ -17,6 +23,43 @@ export component SettingsView inherits VerticalLayout {
         font-size: 24px;
         font-weight: 700;
         color: Theme.on-surface;
+    }
+
+    SaneCard {
+        background: Theme.accent-grape-soft;
+        border-color: Theme.accent-grape;
+        HorizontalLayout {
+            padding: 16px;
+            alignment: space-between;
+            VerticalLayout {
+                spacing: 3px;
+                Text {
+                    text: "Nexus Launcher v0.2.0 · " + (root.update-available != "" ? "Disponible " + root.update-available : "Actualizaciones");
+                    color: Theme.on-surface;
+                    font-size: 14px;
+                    font-weight: 700;
+                }
+                Text {
+                    text: root.update-status;
+                    color: Theme.on-surface-muted;
+                    font-size: 12px;
+                }
+            }
+            HorizontalLayout {
+                spacing: 8px;
+                if root.update-available != "" : PillButton {
+                    text: root.update-busy ? "Instalando..." : "Actualizar";
+                    primary: true;
+                    enabled: !root.update-busy;
+                    clicked => { root.apply-update-clicked(); }
+                }
+                PillButton {
+                    text: "Buscar";
+                    enabled: !root.update-busy;
+                    clicked => { root.check-update-clicked(); }
+                }
+            }
+        }
     }
 
     SaneCard {

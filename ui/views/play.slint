@@ -12,6 +12,8 @@ export component PlayView inherits VerticalLayout {
     in property <bool> is-busy;
     in property <bool> is-running-mc;
     in property <string> error-banner;
+    in property <string> update-available;
+    in property <bool> update-busy;
     in property <image> cosmic-bg-frame;
 
     callback play-clicked();
@@ -19,6 +21,7 @@ export component PlayView inherits VerticalLayout {
     callback profile-changed(int);
     callback music-volume-changed(float);
     callback music-mute-toggled(bool);
+    callback apply-update-clicked();
 
     spacing: 14px;
 
@@ -142,6 +145,34 @@ export component PlayView inherits VerticalLayout {
         }
     }
 
+    // Auto-update banner (when a newer GitHub release is available)
+    if root.update-available != "" : Rectangle {
+        height: 40px;
+        border-radius: Theme.radius-input;
+        background: Theme.accent-grape-soft;
+        border-width: 1px;
+        border-color: Theme.accent-grape;
+        HorizontalLayout {
+            padding-left: 14px;
+            padding-right: 10px;
+            alignment: space-between;
+            Text {
+                text: "Nueva versión disponible: " + root.update-available;
+                color: Theme.on-surface;
+                font-size: 12px;
+                font-weight: 600;
+                vertical-alignment: center;
+            }
+            PillButton {
+                height: 28px;
+                primary: true;
+                enabled: !root.update-busy && !root.is-busy;
+                text: root.update-busy ? "Actualizando..." : "Actualizar ahora";
+                clicked => { root.apply-update-clicked(); }
+            }
+        }
+    }
+
     // Error banner (if any)
     if root.error-banner != "" : Rectangle {
         height: 36px;
@@ -169,12 +200,11 @@ export component PlayView inherits VerticalLayout {
             spacing: 12px;
 
             HorizontalLayout {
-                spacing: 12px;
-                alignment: space-between;
+                spacing: 14px;
 
                 // Nickname input
                 VerticalLayout {
-                    width: 220px;
+                    width: 210px;
                     spacing: 4px;
                     Text { text: "Nickname (Offline)"; color: Theme.on-surface-muted; font-size: 11px; font-weight: 600; }
                     Rectangle {
@@ -198,7 +228,7 @@ export component PlayView inherits VerticalLayout {
                     }
                 }
 
-                // Quick profile chips
+                // Quick profile chips (equal stretch across full dock width)
                 VerticalLayout {
                     horizontal-stretch: 1;
                     spacing: 4px;
@@ -209,10 +239,11 @@ export component PlayView inherits VerticalLayout {
                         font-weight: 600;
                     }
                     HorizontalLayout {
-                        spacing: 6px;
+                        spacing: 8px;
                         for item[idx] in ["Low-End", "Medium", "High", "Custom"] : Rectangle {
                             height: 38px;
                             horizontal-stretch: 1;
+                            min-width: 72px;
                             border-radius: Theme.radius-input;
                             background: root.selected-profile == idx ? Theme.primary : Theme.surface-elevated;
                             border-width: 1px;
