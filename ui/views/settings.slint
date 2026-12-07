@@ -1,0 +1,76 @@
+import { Theme } from "../theme.slint";
+import { SaneCard, PillButton } from "../components.slint";
+
+export component SettingsView inherits VerticalLayout {
+    in-out property <bool> dark-mode;
+    in property <string> data-dir-path;
+
+    callback theme-toggled(bool);
+    callback open-data-dir();
+    callback open-crash-log();
+
+    spacing: 14px;
+
+    Text {
+        text: "Ajustes y Diagnóstico";
+        font-family: Theme.font-display;
+        font-size: 24px;
+        font-weight: 700;
+        color: Theme.on-surface;
+    }
+
+    SaneCard {
+        HorizontalLayout {
+            padding: 16px;
+            alignment: space-between;
+            VerticalLayout {
+                spacing: 3px;
+                Text { text: "Apariencia"; color: Theme.on-surface; font-size: 14px; font-weight: 700; }
+                Text { text: "Alterna entre modo Noche (Azul profundo) y modo Día (Claro)"; color: Theme.on-surface-muted; font-size: 12px; }
+            }
+            HorizontalLayout {
+                spacing: 8px;
+                PillButton { text: "Noche"; primary: root.dark-mode; clicked => { root.theme-toggled(true); } }
+                PillButton { text: "Día"; primary: !root.dark-mode; clicked => { root.theme-toggled(false); } }
+            }
+        }
+    }
+
+    SaneCard {
+        HorizontalLayout {
+            padding: 16px;
+            alignment: space-between;
+            VerticalLayout {
+                spacing: 3px;
+                Text { text: "Carpeta aislada de instancia"; color: Theme.on-surface; font-size: 14px; font-weight: 700; }
+                Text { text: root.data-dir-path; color: Theme.on-surface-muted; font-size: 12px; }
+            }
+            PillButton { text: "Abrir carpeta"; clicked => { root.open-data-dir(); } }
+        }
+    }
+
+    SaneCard {
+        HorizontalLayout {
+            padding: 16px;
+            alignment: space-between;
+            VerticalLayout {
+                spacing: 3px;
+                Text { text: "Registros de diagnóstico (crash.log)"; color: Theme.on-surface; font-size: 14px; font-weight: 700; }
+                Text { text: "Consulta el historial si Minecraft o el launcher presentan un error."; color: Theme.on-surface-muted; font-size: 12px; }
+            }
+            PillButton { text: "Abrir logs"; clicked => { root.open-crash-log(); } }
+        }
+    }
+
+    SaneCard {
+        HorizontalLayout {
+            padding: 16px;
+            alignment: space-between;
+            VerticalLayout {
+                spacing: 3px;
+                Text { text: "Nexus Cross Worlds 2 — Launcher"; color: Theme.on-surface; font-size: 14px; font-weight: 700; }
+                Text { text: "Fabric 26.1.2 · Java 25 auto-gestionado · Sincronización estricta por perfil"; color: Theme.on-surface-muted; font-size: 12px; }
+            }
+        }
+    }
+}

@@ -1,0 +1,108 @@
+import { Theme } from "theme.slint";
+
+export component SaneCard inherits Rectangle {
+    background: Theme.surface-container;
+    border-radius: Theme.radius-card;
+    border-width: 1px;
+    border-color: Theme.border-card;
+}
+
+export component HeaderPill inherits Rectangle {
+    in property <string> text;
+    in property <bool> accent: false;
+    height: 28px;
+    border-radius: Theme.radius-pill;
+    background: accent ? Theme.accent-grape-soft : Theme.surface-elevated;
+    border-width: 1px;
+    border-color: accent ? Theme.accent-grape : Theme.border-card;
+
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        alignment: center;
+        Text {
+            text: root.text;
+            color: accent ? Theme.secondary : Theme.on-surface-muted;
+            font-size: 12px;
+            font-weight: 600;
+            vertical-alignment: center;
+        }
+    }
+}
+
+export component PillButton inherits Rectangle {
+    in property <string> text;
+    in property <bool> primary: false;
+    in property <bool> mint-style: false;
+    in property <bool> danger: false;
+    in property <bool> enabled: true;
+    callback clicked();
+
+    height: 36px;
+    border-radius: Theme.radius-pill;
+    opacity: enabled ? 1.0 : 0.55;
+    background: danger ? Theme.tertiary
+        : mint-style ? (ta.has-hover && enabled ? Theme.mint.brighter(0.08) : Theme.mint)
+        : primary ? (ta.has-hover && enabled ? Theme.primary.darker(0.06) : Theme.primary)
+        : (ta.has-hover && enabled ? Theme.surface-hover : Theme.surface-elevated);
+    border-width: (primary || mint-style || danger) ? 0px : 1px;
+    border-color: Theme.border-card;
+
+    ta := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: root.enabled ? pointer : default;
+        clicked => { root.clicked(); }
+    }
+
+    HorizontalLayout {
+        padding-left: 16px;
+        padding-right: 16px;
+        alignment: center;
+        Text {
+            text: root.text;
+            color: danger ? #FFFFFF
+                : mint-style ? Theme.on-mint
+                : primary ? Theme.on-primary
+                : Theme.on-surface;
+            font-size: 13px;
+            font-weight: 700;
+            vertical-alignment: center;
+        }
+    }
+}
+
+export component NavRailItem inherits Rectangle {
+    in property <string> label;
+    in property <string> glyph;
+    in property <bool> active: false;
+    callback clicked();
+
+    height: 58px;
+    border-radius: 14px;
+    background: active ? Theme.accent-grape-soft : (ta.has-hover ? Theme.surface-elevated : transparent);
+    border-width: active ? 1px : 0px;
+    border-color: Theme.accent-grape;
+
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+
+    VerticalLayout {
+        alignment: center;
+        spacing: 4px;
+        Text {
+            text: root.glyph;
+            color: active ? Theme.primary : Theme.on-surface-muted;
+            font-size: 18px;
+            horizontal-alignment: center;
+        }
+        Text {
+            text: root.label;
+            color: active ? Theme.on-surface : Theme.on-surface-muted;
+            font-size: 11px;
+            font-weight: active ? 700 : 500;
+            horizontal-alignment: center;
+        }
+    }
+}

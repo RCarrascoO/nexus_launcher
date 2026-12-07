@@ -1,0 +1,31 @@
+{
+  "chapter": "Capítulo Activo — Nexus Cross Worlds 2",
+  "rules": [
+    "1. Teams (8–10 jugadores): una sola afiliación por jugador; prohibido usar multicuentas para sacar ventaja o ampliar claims.",
+    "2. Progresión por Capítulos (1, 2, 3): respeta las dimensiones cerradas y el ritmo del capítulo actual (sin Mending en aldeanos ni saltarse progresión).",
+    "3. Claims y Cero Griefing (OPAC): prohibido robar, grifear o destruir construcciones; pvp=false global, el PvP solo aplica en eventos habilitados (como Nexused).",
+    "4. Acceso y Seguridad (EasyAuth): registra y protege tu cuenta en el Limbo (/register y /login); no compartas contraseñas ni suplantes a otros jugadores.",
+    "5. Integridad del Cliente: solo se permiten los mods oficiales entregados por el launcher según tu perfil; prohibido X-Ray, hacks o clientes modificados.",
+    "6. Convivencia y Moderación (Simple Voice Chat / Ledger): mantén el respeto en chat y voz; todas las acciones quedan registradas y las incidencias se reportan al equipo de moderación."
+  ],
+  "items": [
+    {
+      "title": "Bienvenido a Nexus Cross Worlds 2 (Fabric 26.1.2)",
+      "date": "Activo",
+      "tag": "Servidor",
+      "body": "Elige tu perfil (Low-End, Medium, High o Personalizado), escribe tu nickname y pulsa Jugar: el launcher gestiona Java 25, Fabric 0.20.1, tus mods y te conecta automáticamente al servidor."
+    },
+    {
+      "title": "Cambio limpio entre perfiles sin conflictos",
+      "date": "Info",
+      "tag": "Perfiles",
+      "body": "Puedes cambiar libremente entre High, Medium y Low-End en cualquier momento. El launcher sincroniza de forma estricta los mods, shaders y resourcepacks de cada perfil usando una caché local verificada por SHA-256."
+    },
+    {
+      "title": "Acceso por EasyAuth en el Limbo",
+      "date": "Seguridad",
+      "tag": "EasyAuth",
+      "body": "Al entrar por primera vez, registra tu contraseña con /register en el Limbo. En sesiones futuras inicia con /login para entrar directamente al mundo."
+    }
+  ]
+}

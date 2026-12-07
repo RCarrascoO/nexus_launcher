@@ -1,0 +1,93 @@
+import { Theme } from "../theme.slint";
+import { SaneCard, HeaderPill, PillButton } from "../components.slint";
+
+export struct NewsItemUi {
+    title: string,
+    date: string,
+    tag: string,
+    body: string,
+}
+
+export component NewsView inherits VerticalLayout {
+    in property <string> chapter-title;
+    in property <[string]> rules-list;
+    in property <[NewsItemUi]> news-items;
+    callback refresh-news();
+
+    spacing: 14px;
+
+    HorizontalLayout {
+        alignment: space-between;
+        HorizontalLayout {
+            spacing: 10px;
+            Text {
+                text: "Noticias y Reglamento";
+                font-family: Theme.font-display;
+                font-size: 24px;
+                font-weight: 700;
+                color: Theme.on-surface;
+                vertical-alignment: center;
+            }
+            HeaderPill { text: root.chapter-title; accent: true; }
+        }
+        PillButton {
+            text: "Actualizar";
+            clicked => { root.refresh-news(); }
+        }
+    }
+
+    Flickable {
+        vertical-stretch: 1;
+        content-width: self.width;
+        VerticalLayout {
+            spacing: 12px;
+            padding-right: 6px;
+
+            SaneCard {
+                VerticalLayout {
+                    padding: 16px;
+                    spacing: 8px;
+                    Text {
+                        text: "Reglamento de Nexus Cross Worlds 2";
+                        color: Theme.secondary;
+                        font-size: 14px;
+                        font-weight: 700;
+                    }
+                    for rule in root.rules-list : Text {
+                        text: "•  " + rule;
+                        color: Theme.on-surface;
+                        font-size: 12px;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+
+            for item in root.news-items : SaneCard {
+                VerticalLayout {
+                    padding: 16px;
+                    spacing: 6px;
+                    HorizontalLayout {
+                        alignment: space-between;
+                        Text {
+                            text: item.title;
+                            color: Theme.on-surface;
+                            font-size: 15px;
+                            font-weight: 700;
+                        }
+                        HorizontalLayout {
+                            spacing: 6px;
+                            HeaderPill { text: item.tag; accent: true; }
+                            HeaderPill { text: item.date; }
+                        }
+                    }
+                    Text {
+                        text: item.body;
+                        color: Theme.on-surface-muted;
+                        font-size: 12px;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+        }
+    }
+}

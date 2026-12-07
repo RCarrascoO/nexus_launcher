@@ -1,0 +1,923 @@
+{
+  "minecraft_version": "26.1.2",
+  "fabric_loader": "0.20.1",
+  "mods": [
+    {
+      "filename": "nexus_core-0.0.1.jar",
+      "url": "https://github.com/RCarrascoO/nexus_launcher/releases/latest/download/nexus_core-0.0.1.jar",
+      "sha256": "181af4a99bbfbda5e541a7e7b749536712d36a161c8e5a84415c9f3ae830a2dc",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "Adorn-8.0.0+26.1.2-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/E6FUtRJh/versions/cnNQTddq/Adorn-8.0.0%2B26.1.2-fabric.jar",
+      "sha256": "559b5e6559c7f4cd49866bc838cb9c7c37aabe8036af638a91be0df47cfbb242",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "AdvancementPlaques-26.1.2-fabric-1.7.1.jar",
+      "url": "https://cdn.modrinth.com/data/9NM0dXub/versions/PrBPZ5eb/AdvancementPlaques-26.1.2-fabric-1.7.1.jar",
+      "sha256": "553c3622dfec7e690c5ea138f60fc7841c0f45363215750d7f6b392902c6701f",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "animatica-0.6.3+26.1.jar",
+      "url": "https://cdn.modrinth.com/data/xEyZuswh/versions/fei2AQqc/animatica-0.6.3%2B26.1.jar",
+      "sha256": "b311734b8b166d75d419b699776d2ff481b95829c9d84fefe749eaee747a6224",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "appleskin-fabric-mc26.1.2-3.0.10.jar",
+      "url": "https://cdn.modrinth.com/data/EsAfCjCV/versions/zLlqqiTA/appleskin-fabric-mc26.1.2-3.0.10.jar",
+      "sha256": "6a03ad4fcf0a2c831ebabd56fc1b5aca2463e35f289a927adfdbaaf0e944d41c",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "asphodel_api-1.4.2+26.1.2-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/ZLBHdIxU/versions/K2bH89gM/asphodel_api-1.4.2%2B26.1.2-fabric.jar",
+      "sha256": "3801069954df90ae9dadf389a6c0beb086ea3b158bb8e7d40c1909a626937cb9",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "axolotl-item-fix-1.1.12.jar",
+      "url": "https://cdn.modrinth.com/data/UyUmjIeI/versions/MOeQHM38/axolotl-item-fix-1.1.12.jar",
+      "sha256": "883223a576ae4969ff34f3196f76b7b13197b85a57c6867062beeb81c38dff31",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "balm-fabric-26.1.2-26.1.2.16.jar",
+      "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/sJqLDx6z/balm-fabric-26.1.2-26.1.2.16.jar",
+      "sha256": "e8d093e658aefef8e2b6f4fe9b3ae73da7fcb84593ffbd3f728233fb07f84833",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "bbe-fabric-1.3.6+mc26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/ONZm0H7Y/versions/n78M7IgQ/bbe-fabric-1.3.6%2Bmc26.1.2.jar",
+      "sha256": "695d95a9dd8b2e4f1061af6a43cfcedc44366e118506eb2c53f8245dfe5e3c90",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "BetterAdvancements-Fabric-26.1.2-0.6.0.76.jar",
+      "url": "https://cdn.modrinth.com/data/Q2OqKxDG/versions/EJXDbJy9/BetterAdvancements-Fabric-26.1.2-0.6.0.76.jar",
+      "sha256": "411f565cbc8beaf369adf2b32902dbd9252ee4ff4777e2f1e8502633741aaae0",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "bettercombat-fabric-3.2.2+26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/5sy6g3kz/versions/1UMcSrDb/bettercombat-fabric-3.2.2%2B26.1.2.jar",
+      "sha256": "a6c0b13101f3d00cc33ad7b161dfafb1570cd7e0e30aff4734314420df5682a6",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "BetterGrassify-1.8.7+fabric.26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/m5T5xmUy/versions/nc9QQDGZ/BetterGrassify-1.8.7%2Bfabric.26.1.2.jar",
+      "sha256": "1508258447b9dc146d67f79174c5bca76443c41dfb5b269d9bcda75394484bab",
+      "layer": "high",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "bettermounthud-1.3.0.jar",
+      "url": "https://cdn.modrinth.com/data/kqJFAPU9/versions/b08SuUDz/bettermounthud-1.3.0.jar",
+      "sha256": "76df28e153566fc177cd0816ba8d6719ad32b997997fdc40cdc1d9249f5bc245",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "camerapture-1.10.14+mc26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/9dzLWnmZ/versions/ctCRkXmr/camerapture-1.10.14%2Bmc26.1.2.jar",
+      "sha256": "343a1e10002d160f74bdc3316c107dfd1dc4547d9dfab4680588e9fe727f596c",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "cape-provider-5.4.3.jar",
+      "url": "https://cdn.modrinth.com/data/orXAsira/versions/GILlUz33/cape-provider-5.4.3.jar",
+      "sha256": "65a159a2f535b456d936e7f5fabb3a03bd2b3f16adadbd538b316eeca8bc6eb2",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "carryon-fabric-26.1.2-2.10.0.jar",
+      "url": "https://cdn.modrinth.com/data/joEfVgkn/versions/ISFd6ie5/carryon-fabric-26.1.2-2.10.0.jar",
+      "sha256": "705756910d5b4c1ba0f690150567d4da334560e13da3e8d91a951b494333ecb8",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "cicada-lib-0.15.3+26.1.jar",
+      "url": "https://cdn.modrinth.com/data/IwCkru1D/versions/4mer2Cys/cicada-lib-0.15.3%2B26.1.jar",
+      "sha256": "e33c0263c589ba1ce66526de66ecfe73fefa7994d10f4a04782c3d8907adb266",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "cinematic_respawn-26.1.x-fabric-1.5.0.jar",
+      "url": "https://cdn.modrinth.com/data/CFJWaa89/versions/cZtAJ79j/cinematic_respawn-26.1.x-fabric-1.5.0.jar",
+      "sha256": "9b774ece6b3f8dc877adcdbb3ca9bab41d9445e5aaeabca2b40415982f269f84",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "ClickVillagers-1.6.7+26.1-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/BITzwT7B/versions/aqjfLH4Z/ClickVillagers-1.6.7%2B26.1-fabric.jar",
+      "sha256": "f0a9320b584ec0162e0bc6ccc50d531ef301b710cbcd73e2cdf8f85ed6ee9a61",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "cloth-config-26.1.154.jar",
+      "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/GFM8zh9J/cloth-config-26.1.154.jar",
+      "sha256": "fb7a5d869ce10eaac2c2fe9ab84b4fc011a1fbfa575a93be9845a386a7f0c7d3",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "codxlib-1.6.1-fabric+26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/6oyMM4yX/versions/Lrmefryj/codxlib-1.6.1-fabric%2B26.1.2.jar",
+      "sha256": "d6e5171f98a02b474e6ff834cb11df366de7cfeb1e6ed7fca451b8303c96d99c",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "ConfigManager-fabric-26.3-1.1.6.jar",
+      "url": "https://cdn.modrinth.com/data/jlNms3Jp/versions/Y8TbsBtJ/ConfigManager-fabric-26.3-1.1.6.jar",
+      "sha256": "10fdbf8c0ecce7e88e2d9db6e73afa5d391d5a7d32dbfbd764561e15fb8d5cf9",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "continuity-3.0.1-beta.2+26.1.jar",
+      "url": "https://cdn.modrinth.com/data/1IjD5062/versions/l1mM6Ov7/continuity-3.0.1-beta.2%2B26.1.jar",
+      "sha256": "33e8acb7f264f691f2e6cf7c0d7b9152b54cf0353f37fc8a00d7312f26b36e3e",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "controlify-4.0.0-beta.1+mc26.1.2-universal.jar",
+      "url": "https://cdn.modrinth.com/data/DOUdJVEm/versions/30yvGxUx/controlify-4.0.0-beta.1%2Bmc26.1.2-universal.jar",
+      "sha256": "25e9e61e66bc3d508d9548f4683c930efcb17b253576ad09e45599054aaea4bb",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "Controlling-fabric-26.1.2-26.1.2.7.jar",
+      "url": "https://cdn.modrinth.com/data/xv94TkTM/versions/NyXJNDB4/Controlling-fabric-26.1.2-26.1.2.7.jar",
+      "sha256": "82c93c4af007658e283437f3b60594bd6852b26475daafd77b6f3c8216d50bcc",
+      "layer": "low-end",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "coolrain-1.4.0-26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/iDyqnQLT/versions/KsLfEOWC/coolrain-1.4.0-26.1.2.jar",
+      "sha256": "18f5731d0da51e060582c65962df8c910c501b6ebc1085db8800741e39662199",
+      "layer": "high",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "CrashAssistant-fabric-26.1-1.11.12.jar",
+      "url": "https://cdn.modrinth.com/data/ix1qq8Ux/versions/d6c8DAqR/CrashAssistant-fabric-26.1-1.11.12.jar",
+      "sha256": "5aa6369b8ca9c4cad2816c65e88535ffa329e843e2b0257b313d4604c427ab25",
+      "layer": "low-end",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "cwb-5.0.0+26.1.jar",
+      "url": "https://cdn.modrinth.com/data/ETlrkaYF/versions/j83DOIex/cwb-5.0.0%2B26.1.jar",
+      "sha256": "d6476586197ba205299cb2409c1df72b79efe1bd1f2acb9f2fee3488b2cf608b",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "debugify-26.1.2.3.jar",
+      "url": "https://cdn.modrinth.com/data/QwxR6Gcd/versions/XhYY56c0/debugify-26.1.2.3.jar",
+      "sha256": "f8574fbaf8489227c755b73fa563fc17d070fe046fbcc5279d9f83e7f7f01ac0",
+      "layer": "low-end",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "DistantHorizons-3.4.0-26.1.2-fabric-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/uCdwusMi/versions/tj7Cuml4/DistantHorizons-3.4.0-26.1.2-fabric-neoforge.jar",
+      "sha256": "3852608481ca847e57dbe728689c292c648b4ce42edf1b4decac81ac1cf3f6fc",
+      "layer": "high",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "do_a_barrel_roll-fabric-3.8.4+26.1.jar",
+      "url": "https://cdn.modrinth.com/data/6FtRfnLg/versions/xjeI6fAx/do_a_barrel_roll-fabric-3.8.4%2B26.1.jar",
+      "sha256": "17af71f00675498b29ce7457fa524a57afce2cdc9e5f4aa91a90df27773aa578",
+      "layer": "high",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "dungeons-and-taverns-5.2.0.jar",
+      "url": "https://cdn.modrinth.com/data/tpehi7ww/versions/Su1qplQ7/dungeons-and-taverns-5.2.0.jar",
+      "sha256": "d15dc2d153140b94d82d4b4bab2cfba8a511aecb490e84a7a5e10424bf0020ae",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "dynamic-fps-3.11.7+minecraft-26.1.0-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/LQ3K71Q1/versions/HV67Kt1R/dynamic-fps-3.11.7%2Bminecraft-26.1.0-fabric.jar",
+      "sha256": "52eb05524215427a8bdf53212b8fc2361b6a365607a36e94773fea55ddaf862a",
+      "layer": "low-end",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "elytra_physics-fabric-2.6_mc26.1.jar",
+      "url": "https://cdn.modrinth.com/data/jfvCMH0K/versions/dgN7yrvj/elytra_physics-fabric-2.6_mc26.1.jar",
+      "sha256": "9b44c6ba8680e18369a5bc6a9fa172c9d85cd7a311ecb40a2cd026f25df699d9",
+      "layer": "high",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "emf_compat_core_fabric_26.1.2_2.4.0.jar",
+      "url": "https://cdn.modrinth.com/data/hbGct5uU/versions/u1ljir9u/emf_compat_core_fabric_26.1.2_2.4.0.jar",
+      "sha256": "e3f9d8ec69c34a060b58a07965d4b4eeb37199eea9bb66ddcc9d7b05624e426b",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "EnchantingInfuser-v26.1.0-mc26.1.x-Fabric.jar",
+      "url": "https://cdn.modrinth.com/data/ePv85y52/versions/c7EhUpXk/EnchantingInfuser-v26.1.0-mc26.1.x-Fabric.jar",
+      "sha256": "5a46015183a208530a92d27b556f974883247f94f47027fba88185669b79ac68",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "endrem-fabric-26.1-6.2.0.jar",
+      "url": "https://cdn.modrinth.com/data/ZJTGwAND/versions/XdJ5l8XO/endrem-fabric-26.1-6.2.0.jar",
+      "sha256": "880db3e5ac57267c361d10c5b9ddd04c8ce4af0a6245bf16dc01c7a1617d80a3",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "entity_model_features-3.3.15-26.1-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/4I1XuqiY/versions/JGzqFr48/entity_model_features-3.3.15-26.1-fabric.jar",
+      "sha256": "6e1864eb38a32f57e680de580e81e7815044aba713711eff5c3bba284730fc62",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "entity_texture_features-7.2.8-26.1-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/BVzZfTc1/versions/2rDee7vQ/entity_texture_features-7.2.8-26.1-fabric.jar",
+      "sha256": "f8dc4c938296b8932a12ee06bdca32664fe82ecf247ebc509c75b4da5d590860",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "entityculling-fabric-1.12.2-mc26.1.jar",
+      "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/uX7jTLfw/entityculling-fabric-1.12.2-mc26.1.jar",
+      "sha256": "353a513f2aa222c1ff21d9492460a75647e9708e0a7146495a2ca42922e93747",
+      "layer": "low-end",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "fabric-api-0.155.4+26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/1Tj1Vv5F/fabric-api-0.155.4%2B26.1.2.jar",
+      "sha256": "f040cd5cc5c0f8f904eb0129157006f7fc260c5b64a44965bcd2c72ae7b624a6",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "fabric-language-kotlin-1.14.4+kotlin.2.5.0.jar",
+      "url": "https://cdn.modrinth.com/data/Ha28R6CL/versions/5gm6MHc3/fabric-language-kotlin-1.14.4%2Bkotlin.2.5.0.jar",
+      "sha256": "d26682a52384a51f63d5e052e62d18629c4465edaa39a6d2d094046a3add277b",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "fabrishot-1.17.0.jar",
+      "url": "https://cdn.modrinth.com/data/3qsfQtE9/versions/Y8Tsud9e/fabrishot-1.17.0.jar",
+      "sha256": "ed0486a44918b2dd228f0c6544680fb5488b75afae87a1ae80f06a287e7645ec",
+      "layer": "high",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "FarmersDelight-26.1-3.6.30+refabricated.jar",
+      "url": "https://cdn.modrinth.com/data/7vxePowz/versions/3s3vr72P/FarmersDelight-26.1-3.6.30%2Brefabricated.jar",
+      "sha256": "0feabd171ce8367ce0dac92ab0470ccfdd11e3afbfc71aa7ecaf909de62d2d8c",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "fastquit-3.1.4+mc26.1.x.jar",
+      "url": "https://cdn.modrinth.com/data/x1hIzbuY/versions/ly8rADfr/fastquit-3.1.4%2Bmc26.1.x.jar",
+      "sha256": "f6ad99106b1c099d24b027f3e240c259af05019ae42548a66db0de2b6fa4f68d",
+      "layer": "low-end",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "ferritecore-9.0.0-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/d5ddUdiB/ferritecore-9.0.0-fabric.jar",
+      "sha256": "213966c72ed967acc7392beb28a866fba301ff56b9976c2e7801c2db7de6bf22",
+      "layer": "low-end",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "fieldguide-1.27.1+26.1.2-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/72RRCWM6/versions/mhFHVylM/fieldguide-1.27.1%2B26.1.2-fabric.jar",
+      "sha256": "d7e8bdbbdf471a81c7c493f21eb3b87ee0f09ddbdc0186c0ef0158123a12031b",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "fiw-bosses-fabric-26.1.2-1.3.2.jar",
+      "url": "https://cdn.modrinth.com/data/O9BUcsSY/versions/ybyv4e6s/fiw-bosses-fabric-26.1.2-1.3.2.jar",
+      "sha256": "fc29c0da1f8050dee24b306be72f10bb4bc728ac0502fc6f29ea58f3e18e793f",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "ForgeConfigAPIPort-v26.1.5-mc26.1.x-Fabric.jar",
+      "url": "https://cdn.modrinth.com/data/ohNO6lps/versions/jUe0ucoE/ForgeConfigAPIPort-v26.1.5-mc26.1.x-Fabric.jar",
+      "sha256": "271ead0c8191902aa9e13a6f79a065633ed6bf7e13be024e82c8c0abc4da4775",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "fzzy_config-0.7.7+26.1.jar",
+      "url": "https://cdn.modrinth.com/data/hYykXjDp/versions/Ugxie86a/fzzy_config-0.7.7%2B26.1.jar",
+      "sha256": "cf7b83734cf07eb095dfcd7352a3454a5751b8e249fc5b201d39b26a67853126",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "graves-3.11.1+26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/yn9u3ypm/versions/hI8eYRJ3/graves-3.11.1%2B26.1.2.jar",
+      "sha256": "a886f21353612f7a749896433d2bbae3d5c8d6e16464fd64a9a356a7c46a61b7",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "Iceberg-26.1.2-fabric-1.4.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/5faXoLqX/versions/UujfCDsB/Iceberg-26.1.2-fabric-1.4.1.2.jar",
+      "sha256": "c0ec9b2f7659183c5c44ea83007c6653eb7ca9ddd3c4dd9cdab5c6f08e97a9a9",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "ImmediatelyFast-Fabric-1.15.3+26.1.jar",
+      "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/xOA9hbpf/ImmediatelyFast-Fabric-1.15.3%2B26.1.jar",
+      "sha256": "5329c19ea79fbeacce6c355eeb884dcdb1c5baed632c2f8e9e92d6a4ae233cba",
+      "layer": "low-end",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "immersiveoverlays-1.8.9+26.1.2-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/PKoLkD98/versions/ybgwi5oX/immersiveoverlays-1.8.9%2B26.1.2-fabric.jar",
+      "sha256": "95f2c334600ac806b73e306ef41fc46118b3ef922ed0d711e2aaecdad2acb859",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "iris-fabric-1.11.4+mc26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/sZbVsl2Q/iris-fabric-1.11.4%2Bmc26.1.2.jar",
+      "sha256": "69bdb6899ba006cf91b16565e4445a7a4f331e39b790c81c99626814bf6e22df",
+      "layer": "high",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "isxander-main-menu-credits-1.3.0.jar",
+      "url": "https://cdn.modrinth.com/data/qJDfP7WN/versions/YlrQhKgF/isxander-main-menu-credits-1.3.0.jar",
+      "sha256": "09e061def86c1bbfd8d2488d994a7e4fbbbe5db554ca70731bb216ad7551a4ae",
+      "layer": "low-end",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "item_descriptions-2.8.6+26.1.2-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/UaizcMKP/versions/53zmBsxd/item_descriptions-2.8.6%2B26.1.2-fabric.jar",
+      "sha256": "257f47568370ee3f149c104c69cd54f7345de341ae03ec2a21696ad9909daa0c",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "Ixeris-4.6.11+26.1.2-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/p8RJPJIC/versions/1vSrvRGQ/Ixeris-4.6.11%2B26.1.2-fabric.jar",
+      "sha256": "df006abee120f3b01e5a8b0a59979c0eaa86d076573d1f9cdb754d21bb3551c5",
+      "layer": "low-end",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "Jade-mc26.1-Fabric-26.1.11.jar",
+      "url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/Yo9xOce3/Jade-mc26.1-Fabric-26.1.11.jar",
+      "sha256": "8e0e3f48781e2266971b24175ee1a523d702b02b8f5604a10147a6647db314e1",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "jamlib-fabric-2.3.3-26.1.x.jar",
+      "url": "https://cdn.modrinth.com/data/IYY9Siz8/versions/l4fjJyv4/jamlib-fabric-2.3.3-26.1.x.jar",
+      "sha256": "7ad04329cd3c04dff00c2ebd8edca72d0b08171d384a042115917e70511a768f",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "lambdynamiclights-4.11.2+26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/yBW8D80W/versions/USlEyPPR/lambdynamiclights-4.11.2%2B26.1.2.jar",
+      "sha256": "a467c9175356e16f12ebbf464198c40af6c018fe7ec9faeb6445d924b3241607",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "language-reload-1.7.8+26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/uLbm7CG6/versions/czZ5NaSe/language-reload-1.7.8%2B26.1.2.jar",
+      "sha256": "019d35af207b88da6c3eff124ad82b9e95d91175dd50e651b69ed6bbf2777f5c",
+      "layer": "low-end",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "lithium-fabric-0.24.7+mc26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/Oqq8TOAV/lithium-fabric-0.24.7%2Bmc26.1.2.jar",
+      "sha256": "a155b26df2593772e80a9f935837ba3319c68a3e774ba5e1b3a21eb64d477e86",
+      "layer": "low-end",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "lithostitched-1.8.1-fabric-26.1.jar",
+      "url": "https://cdn.modrinth.com/data/XaDC71GB/versions/o908EP07/lithostitched-1.8.1-fabric-26.1.jar",
+      "sha256": "2e9558c39b1fa286883c5fdf5f501fae3a8ecf53d9e08d7f6790533c3f18e484",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "lootr-fabric-26.1.2-1.23.38.123.jar",
+      "url": "https://cdn.modrinth.com/data/EltpO5cN/versions/RjolbdhC/lootr-fabric-26.1.2-1.23.38.123.jar",
+      "sha256": "002f9df0bbf6b3a27b03a00e4db8ba519ee81ec90866f6497a3ab7f72b3979b4",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "mixintrace-1.0-26.1-universal.jar",
+      "url": "https://cdn.modrinth.com/data/Ok6FyXJ9/versions/j3SeQVjR/mixintrace-1.0-26.1-universal.jar",
+      "sha256": "63aa32aebc9bc83585a52559370aaa0274cf5994d3e4aefd705eabe76146d2fa",
+      "layer": "low-end",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "modernfix-5.27.21-build.1.jar",
+      "url": "https://cdn.modrinth.com/data/TjSm1wrD/versions/jK7n7zAs/modernfix-5.27.21-build.1.jar",
+      "sha256": "eba46a4a2dfb72cc8c0dac499ae53233f353d386925e374b4d61a50badd13726",
+      "layer": "low-end",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "modmenu-18.0.2.jar",
+      "url": "https://cdn.modrinth.com/data/mOgUt4GM/versions/ZJ6YTrMY/modmenu-18.0.2.jar",
+      "sha256": "87ab58f8907dad8346ecc4500a522d66dd4c907462df5bff23c60b07caca8c96",
+      "layer": "low-end",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "morechathistory-2.0.0.jar",
+      "url": "https://cdn.modrinth.com/data/8qkXwOnk/versions/qpDhYv1Y/morechathistory-2.0.0.jar",
+      "sha256": "5a98a8c5b5ab9f6e34393ea62ba462e17c696d4319fdeeaf98f516e11afc3587",
+      "layer": "low-end",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "moreculling-fabric-26.1.2-1.7.4.jar",
+      "url": "https://cdn.modrinth.com/data/51shyZVL/versions/hS47fcKO/moreculling-fabric-26.1.2-1.7.4.jar",
+      "sha256": "4d02fafabb8009e7f66de583a37fb8c432bdbe01bc8bdbfabdf8446206e89bc2",
+      "layer": "low-end",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "movingelevators-1.4.13-fabric-mc26.1.jar",
+      "url": "https://cdn.modrinth.com/data/9KZOe6HD/versions/UCD6MFm1/movingelevators-1.4.13-fabric-mc26.1.jar",
+      "sha256": "ced20ca4b501fd630a71249156ed39859beb0804c7efdf5273f13265b3460a17",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "NoChatReports-FABRIC-MC26.1-v2.19.3.jar",
+      "url": "https://cdn.modrinth.com/data/qQyHxfxd/versions/yvynJFdQ/NoChatReports-FABRIC-MC26.1-v2.19.3.jar",
+      "sha256": "548ee79e8a66d33545b796900324005f81934a3744636e1f982fb5795c3b73ca",
+      "layer": "low-end",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "notenoughanimations-fabric-1.12.7-mc26.1.jar",
+      "url": "https://cdn.modrinth.com/data/MPCX6s5C/versions/1q6LdvOS/notenoughanimations-fabric-1.12.7-mc26.1.jar",
+      "sha256": "2787c915f5fa430c8cd12abc3404c535ab3cf6666d50074cac7567fcc2d1b445",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "open-parties-and-claims-fabric-26.1.2-0.34.1.jar",
+      "url": "https://cdn.modrinth.com/data/gF3BGWvG/versions/D7ySfVVK/open-parties-and-claims-fabric-26.1.2-0.34.1.jar",
+      "sha256": "2d521bc7d001c56d9efaf3c3a5f5069b3ee5d4ddcc7636cb3f93c053772d446f",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "optigui-2.3.0-beta.11+26.1.jar",
+      "url": "https://cdn.modrinth.com/data/JuksLGBQ/versions/807BG4RL/optigui-2.3.0-beta.11%2B26.1.jar",
+      "sha256": "8b3aef456774117a5b0759319a1223f15e3e6a7298128f814595d921becb2aec",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "otterlib-0.3.0.1+26.1-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/zVVpzurY/versions/VrPGp6VK/otterlib-0.3.0.1%2B26.1-fabric.jar",
+      "sha256": "a4f453a8b44b81ce3fb1ae8fe351869d99da8ce2123df05ffd02e901e2b0989b",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "paginatedadvancements-2.8.0+26.1.jar",
+      "url": "https://cdn.modrinth.com/data/pJogNFap/versions/4c7iLjw0/paginatedadvancements-2.8.0%2B26.1.jar",
+      "sha256": "c1833b234b2f3c4c0a5a93111f65a755f43d6df77680c908e15fc032b5a72d41",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "PatPat-1.3.1+26.1+fabric.jar",
+      "url": "https://cdn.modrinth.com/data/dw7LChq9/versions/6x7D8Zul/PatPat-1.3.1%2B26.1%2Bfabric.jar",
+      "sha256": "7342791b0ed5f6eabb9dc7db1f4c94d4cacb8e088f63be207469b0360c2e2462",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "placeholder-api-3.0.0+26.1.jar",
+      "url": "https://cdn.modrinth.com/data/eXts2L7r/versions/b3IPAHgB/placeholder-api-3.0.0%2B26.1.jar",
+      "sha256": "7c4893195ab4bec56d05a5fd4521bd9bc8619ef11aa0a5c83a426a99d2191062",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "PlayerAnimationLibMerged-1.2.10+mc.26.1.jar",
+      "url": "https://cdn.modrinth.com/data/ha1mEyJS/versions/edC6tpuF/PlayerAnimationLibMerged-1.2.10%2Bmc.26.1.jar",
+      "sha256": "11c2717aa4780ad7e637dacb50213d8727ce11b715c6e6019a3c9b4e2d74961b",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "polymer-bundled-0.16.5+26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/xGdtZczs/versions/tqJUyql2/polymer-bundled-0.16.5%2B26.1.2.jar",
+      "sha256": "2fe7f917357fe319e7fb3e7462f0e90bc5f0a028a0a650af33f726d3a9ad4fd3",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "polytone-26.1.2-6.9.4-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/3qAYkBMB/versions/1mwOQC9K/polytone-26.1.2-6.9.4-fabric.jar",
+      "sha256": "1c2b8104c4ff4ecdf55358ca11f54ad3837b79f9ecfd73441889a3076142f237",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "puffish_skills-0.19.2-26.1-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/hqQqvaa4/versions/Uhs6RdHK/puffish_skills-0.19.2-26.1-fabric.jar",
+      "sha256": "49b36130a856b22518586e8296621ee16be54bdb0009807364d13718c0952d9c",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "punchy-3.2b-fabric-26.1-26.1.1-26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/8aoMKplv/versions/YSbYO9a5/punchy-3.2b-fabric-26.1-26.1.1-26.1.2.jar",
+      "sha256": "558bf6d813680e88eeea6682907a246f1408b1663f600493515497e9f4299e44",
+      "layer": "high",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "puzzle-fabric-2.3.1+26.1.jar",
+      "url": "https://cdn.modrinth.com/data/3IuO68q1/versions/M6In6JRO/puzzle-fabric-2.3.1%2B26.1.jar",
+      "sha256": "6497776d5bec439f5fd4ee71196a4e6ad11b4caf81bd7783397095c045fae6a2",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "puzzleslib-v26.1.16-mc26.1.x+fabric.jar",
+      "url": "https://cdn.modrinth.com/data/QAGBst4M/versions/cPeqCZKe/puzzleslib-v26.1.16-mc26.1.x%2Bfabric.jar",
+      "sha256": "b2747a61bb5836007451650a207dec00ca3622525b888d36930fbd7547107a1a",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "reeses-sodium-options-fabric-2.2.6+mc26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/Bh37bMuy/versions/qeZF1wFJ/reeses-sodium-options-fabric-2.2.6%2Bmc26.1.2.jar",
+      "sha256": "08168737aa1b5a25d9b7614a60f0d5352f9c2baaa4786d09f0d8cdbc4de36391",
+      "layer": "low-end",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "ResourcefulConfig-4.0.1.jar",
+      "url": "https://cdn.modrinth.com/data/M1953qlQ/versions/GMW14IUd/ResourcefulConfig-4.0.1.jar",
+      "sha256": "0b92b3788611351483935c4728ad485dbf2ebcd25750c96f50e6e1a230a17937",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "rightclickharvest-fabric-4.7.2-26.1.x.jar",
+      "url": "https://cdn.modrinth.com/data/Cnejf5xM/versions/iaCKKx5C/rightclickharvest-fabric-4.7.2-26.1.x.jar",
+      "sha256": "486958525a4cce9864baac34005f4c4e639b296d4a486f97a9e97ca2c8535bd6",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "roomfortwo-fabric-26.1.2-0.3.1.jar",
+      "url": "https://cdn.modrinth.com/data/YZlvzIFq/versions/K5LqTANw/roomfortwo-fabric-26.1.2-0.3.1.jar",
+      "sha256": "61f7c1b611feb2ed01e6c363f37072a17cfd1f88651658fd2ca412bb7585d6f7",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "rrls-5.2.6+mc.26.1.jar",
+      "url": "https://cdn.modrinth.com/data/ZP7xHXtw/versions/J8aRjeWe/rrls-5.2.6%2Bmc.26.1.jar",
+      "sha256": "fec2cb4f4dd71aa138e278fee7fb2afcb4c23f6e1d4a17e3225a0deadb22fdba",
+      "layer": "low-end",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "Searchables-fabric-26.1.2-1.0.2.jar",
+      "url": "https://cdn.modrinth.com/data/fuuu3xnx/versions/g7OQkxmL/Searchables-fabric-26.1.2-1.0.2.jar",
+      "sha256": "3bf135fe269c4c5080f134dff6723e19ebbe14493183bd6c6f0110016235be52",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "shogi-fabric-26.1.2-26.1.2.12.jar",
+      "url": "https://cdn.modrinth.com/data/bi4iCmsw/versions/u9XumgCL/shogi-fabric-26.1.2-26.1.2.12.jar",
+      "sha256": "f38c7bcd6e93fa1568c31e5b5fe206f62c3ecb3de5a74d76400e4695d4739d00",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "ShoulderSurfing-Fabric-26.1.2-5.1.1.jar",
+      "url": "https://cdn.modrinth.com/data/kepjj2sy/versions/eu1rtHlx/ShoulderSurfing-Fabric-26.1.2-5.1.1.jar",
+      "sha256": "832f25e9ce94e3eda4d25ea83db6b332dfcf5ea5ca03a4467751b23d8453229b",
+      "layer": "high",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "shulkerboxtooltip-fabric-5.4.3+26.1.1.jar",
+      "url": "https://cdn.modrinth.com/data/2M01OLQq/versions/cCQDtoFu/shulkerboxtooltip-fabric-5.4.3%2B26.1.1.jar",
+      "sha256": "73bd5591b4160e69d942dc7dbb567114bea74bb88d8244f89aba737cd8e96734",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "sit!-1.2.6.2+26.1.jar",
+      "url": "https://cdn.modrinth.com/data/EsYqsGV4/versions/s1ghgeMQ/sit%21-1.2.6.2%2B26.1.jar",
+      "sha256": "d38c4708f95a856fd8e4df600135e90a1fcf2b1c8e97d76ced0781144ea0f47d",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "skinlayers3d-fabric-1.11.4-mc26.1.jar",
+      "url": "https://cdn.modrinth.com/data/zV5r3pPn/versions/hIowUmVK/skinlayers3d-fabric-1.11.4-mc26.1.jar",
+      "sha256": "069424082d536e3e8f26c9dca94512e2dbe2844c7bce16732c7b39541d5e2ca6",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "skyboxify-3.4+26.1.2-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/DWuwk8aA/versions/3bBTLzlD/skyboxify-3.4%2B26.1.2-fabric.jar",
+      "sha256": "fea02f28c33a606189613b546eb6351cb2540b70ea37be8388fd6e6c6fd8199e",
+      "layer": "high",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "sodium-extra-fabric-0.9.5+mc26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/PtjYWJkn/versions/nP6HUWD1/sodium-extra-fabric-0.9.5%2Bmc26.1.2.jar",
+      "sha256": "4240d76f03f4130919d9cff5ffa8fd0f4e56a35eb4df99505c84300b3ea2c57d",
+      "layer": "low-end",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "sodium-fabric-0.9.2+mc26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/tZQ3jqnf/sodium-fabric-0.9.2%2Bmc26.1.2.jar",
+      "sha256": "dd19aaf6755788673941329cff855d89870dc9f69363c653c7f5378e799834f3",
+      "layer": "low-end",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "sodium-shadowy-path-blocks-fabric-7.0.0.jar",
+      "url": "https://cdn.modrinth.com/data/EIa1eiMm/versions/ygm51jhU/sodium-shadowy-path-blocks-fabric-7.0.0.jar",
+      "sha256": "6c4733f6ad65519203e30491e7872fb53431754a4a891ade9db951e07885339f",
+      "layer": "low-end",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "sound-physics-remastered-fabric-1.5.2+26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/qyVF9oeo/versions/Acwz0QbP/sound-physics-remastered-fabric-1.5.2%2B26.1.2.jar",
+      "sha256": "4c88fe4568318851f2ab5abc11adf749ac77c614b7a12035685c45685967269d",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "spatial-gui-1.13.2-hotfix+26.1.2-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/zLBn2IE4/versions/TuQJG9l9/spatial-gui-1.13.2-hotfix%2B26.1.2-fabric.jar",
+      "sha256": "285fc28b40cbade0e307b9b4d1c493cd3004e82e9a5b1feaae811b76837f3d10",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "supermartijn642configlib-1.1.8a-fabric-mc26.1.jar",
+      "url": "https://cdn.modrinth.com/data/LN9BxssP/versions/aX2tCZWA/supermartijn642configlib-1.1.8a-fabric-mc26.1.jar",
+      "sha256": "1548b6709fb27479169ca827a78fc6d07a06d9417d5c894da408b0dafd449fc2",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "supermartijn642corelib-1.1.26b-fabric-mc26.1.jar",
+      "url": "https://cdn.modrinth.com/data/rOUBggPv/versions/t3hsg8GL/supermartijn642corelib-1.1.26b-fabric-mc26.1.jar",
+      "sha256": "6650729c11afdc2a0edfce1bec4aabc32fb927eb3d2f117b11562dd0a5fdad9a",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "Terralith_26.1_v2.6.2_Fabric.jar",
+      "url": "https://cdn.modrinth.com/data/8oi3bsk5/versions/FCzSjHeG/Terralith_26.1_v2.6.2_Fabric.jar",
+      "sha256": "a07b50381d688d11893f162f2d29cd3ea4cefafd2f8ac010e700f56394747ab7",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "toms_storage_fabric-26.1-2.10.3.jar",
+      "url": "https://cdn.modrinth.com/data/XZNI4Cpy/versions/9VRUBvKA/toms_storage_fabric-26.1-2.10.3.jar",
+      "sha256": "ef6939272bf42dc29285821c08a049eeb1f612002cc0bce42149cb063a2712ed",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "touch_n_motion_fabric_26.1.2_1.0.5.jar",
+      "url": "https://github.com/RCarrascoO/nexus_launcher/releases/latest/download/touch_n_motion_fabric_26.1.2_1.0.5.jar",
+      "sha256": "e9c9dbcb3f4143f6a46f5b34bb7673ecdbcf826ead5ea7541ad6733725b0bcf8",
+      "layer": "high",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "travelersbackpack-fabric-26.1.2-11.2.13.jar",
+      "url": "https://cdn.modrinth.com/data/rlloIFEV/versions/O9S9wIJE/travelersbackpack-fabric-26.1.2-11.2.13.jar",
+      "sha256": "1b1ee1837153ad314cd7d09447e8b9320bdf0f3972fe18f879c4b9f481ea0091",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "TravelersTitles-26.1.2-Fabric-6.1.0.jar",
+      "url": "https://cdn.modrinth.com/data/JtifUr64/versions/lRpJBRMb/TravelersTitles-26.1.2-Fabric-6.1.0.jar",
+      "sha256": "250fc4873ab4ddf2febaf13bf91a12aa3984b7f70b2da342d767a6a555c18ccd",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "visuality-0.7.13+26.1.jar",
+      "url": "https://cdn.modrinth.com/data/rI0hvYcd/versions/rjaBaaYV/visuality-0.7.13%2B26.1.jar",
+      "sha256": "14d44503562adc0228b0dcbbe2532b1af6d55afe9930e9565c574b3347bc70b7",
+      "layer": "high",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "VisualWorkbench-v26.1.0-mc26.1.x-Fabric.jar",
+      "url": "https://cdn.modrinth.com/data/kfqD1JRw/versions/SI9NMZCE/VisualWorkbench-v26.1.0-mc26.1.x-Fabric.jar",
+      "sha256": "e2a846b16bb296c3dabbe7e6cb5ae5dcf3cac9234c8dda71794b058e866ab001",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "voicechat-fabric-2.6.27+26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/PVub6ooe/voicechat-fabric-2.6.27%2B26.1.2.jar",
+      "sha256": "baec929ec7fda7052beed3911f2ee49d97fe36835190f047d44dfcbf974a9818",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "waystones-fabric-26.1.2-26.1.2.19.jar",
+      "url": "https://cdn.modrinth.com/data/LOpKHB2A/versions/oCv3D6bm/waystones-fabric-26.1.2-26.1.2.19.jar",
+      "sha256": "26a24b67be1a8daad7f8f9917e44179283a9603ccd972c434d5850accd882b1e",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "xaerominimap-fabric-26.1.2-26.6.2.jar",
+      "url": "https://cdn.modrinth.com/data/1bokaNcj/versions/DVSdniw4/xaerominimap-fabric-26.1.2-26.6.2.jar",
+      "sha256": "92c7ba8ec755dcbcadb893a3d9d85e47f1a8548d8f873b021d7ec56c11298b20",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "xaeroworldmap-fabric-26.1.2-1.47.2.jar",
+      "url": "https://cdn.modrinth.com/data/NcUtCpym/versions/ZpUBkoFm/xaeroworldmap-fabric-26.1.2-1.47.2.jar",
+      "sha256": "72892ea6f3bce322063d4c970792d1127704583f5470e477932bbf357eb74af0",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "yet_another_config_lib_v3-3.9.7+26.1-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/IODousKT/yet_another_config_lib_v3-3.9.7%2B26.1-fabric.jar",
+      "sha256": "24da7d40ba70ad74440d1854ec90b3870e25b7e50eabe36770cc28793b8afca9",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "YungsApi-26.1.2-Fabric-6.1.3.jar",
+      "url": "https://cdn.modrinth.com/data/Ua7DFN59/versions/lmLenYfY/YungsApi-26.1.2-Fabric-6.1.3.jar",
+      "sha256": "8a856193e92cfe7d5da022618ef3dc1b9ebff7f02ca45471319d762e3b8165e9",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "zoomify-2.17.1+mc26.1.2-universal.jar",
+      "url": "https://cdn.modrinth.com/data/w7ThoJFB/versions/g6Nnkhy9/zoomify-2.17.1%2Bmc26.1.2-universal.jar",
+      "sha256": "e9c46a84cd8b14f131117e375c95fed7865b5999b313e6d236002154d8f6f8c7",
+      "layer": "medium",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "ComplementaryReimagined_r5.10.1.zip",
+      "url": "https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip",
+      "sha256": "f40440916515ce17ce51f86a974b3fcbf40b29a776138ab2d31d3a2a6cc5a928",
+      "layer": "high",
+      "target_dir": "shaderpacks"
+    },
+    {
+      "filename": "ComplementaryReimagined_r5.10.1.zip.txt",
+      "url": "https://github.com/RCarrascoO/nexus_launcher/releases/latest/download/ComplementaryReimagined_r5.10.1.zip.txt",
+      "sha256": "99b4fab993954362a8384a4ef8a95a0f4413a4789be62c53c99ddc94f633fe94",
+      "layer": "high",
+      "target_dir": "shaderpacks"
+    },
+    {
+      "filename": "Better Lanterns v1.3.2 - 26.1.zip",
+      "url": "https://cdn.modrinth.com/data/PGGrfcvL/versions/wfM00H4G/Better%20Lanterns%20v1.3.2%20-%2026.1.zip",
+      "sha256": "dd1e277cf4f3051535cacce39f8ebd3409fe149105e34b9a563b25588d0793aa",
+      "layer": "high",
+      "target_dir": "resourcepacks"
+    },
+    {
+      "filename": "ChatReportingHelper.zip",
+      "url": "https://cdn.modrinth.com/data/tN4E9NfV/versions/jZL3V8Ji/ChatReportingHelper.zip",
+      "sha256": "511eb8ff8f62755bb648ab1fbb2a6b13cd492cabfeb1bc1e139e5c1a1dc67faa",
+      "layer": "medium",
+      "target_dir": "resourcepacks"
+    },
+    {
+      "filename": "Enchantment Outlines.zip",
+      "url": "https://cdn.modrinth.com/data/A32gwfe8/versions/RZESSQH8/Enchantment%20Outlines.zip",
+      "sha256": "5afa2f2647b22e52205c50cb0dab4208ef52fdb94565ad86dab55bb76252abac",
+      "layer": "high",
+      "target_dir": "resourcepacks"
+    },
+    {
+      "filename": "FA+Player-v1.1.zip",
+      "url": "https://cdn.modrinth.com/data/TAIMVZCL/versions/Wj7NeGjP/FA%2BPlayer-v1.1.zip",
+      "sha256": "9ee3ae5b2fe5cd980e4041429dc66d88243f5f2420e2814e5361c746ad937f33",
+      "layer": "medium",
+      "target_dir": "resourcepacks"
+    },
+    {
+      "filename": "Fancy Crops v1.3.zip",
+      "url": "https://cdn.modrinth.com/data/UGEVQ6t9/versions/ZJEBZjg6/Fancy%20Crops%20v1.3.zip",
+      "sha256": "0c26af02ec87d523e195cab9638391febbc0ce39bff3a8978d44b88e28771755",
+      "layer": "high",
+      "target_dir": "resourcepacks"
+    },
+    {
+      "filename": "FreshAnimations_v1.11.2_26.1+.zip",
+      "url": "https://cdn.modrinth.com/data/50dA9Sha/versions/xfE3qfr5/FreshAnimations_v1.11.2_26.1%2B.zip",
+      "sha256": "8df24af99d185e49612b16f8f7a5bfc637997728a8e9746d3349b1a44f901e05",
+      "layer": "medium",
+      "target_dir": "resourcepacks"
+    },
+    {
+      "filename": "LowOnFire v26.2§8.zip",
+      "url": "https://cdn.modrinth.com/data/RRxvWKNC/versions/yQdcUfnr/LowOnFire%20v26.2%C2%A78.zip",
+      "sha256": "25fc89fedc6d47fe2480a60910c65c8fd8b50121aaab919933e47cc6ba730a67",
+      "layer": "high",
+      "target_dir": "resourcepacks"
+    },
+    {
+      "filename": "Mod Menu Helper.zip",
+      "url": "https://github.com/RCarrascoO/nexus_launcher/releases/latest/download/Mod.Menu.Helper.zip",
+      "sha256": "378799900a18e1587b1cd4cf621d183d827cc0da59d2e00701c523cf18e7935e",
+      "layer": "medium",
+      "target_dir": "resourcepacks"
+    },
+    {
+      "filename": "SodiumTranslations.zip",
+      "url": "https://cdn.modrinth.com/data/yfDziwn1/versions/b44ffYLN/SodiumTranslations.zip",
+      "sha256": "45b82875cab89df8e6a67a826bcf78351d8d5a405fcb627a9d26c0d1e36964b4",
+      "layer": "medium",
+      "target_dir": "resourcepacks"
+    },
+    {
+      "filename": "§6Immersive§8_§6Interfaces§8.zip",
+      "url": "https://cdn.modrinth.com/data/3sV1gvyJ/versions/O3yjKBEp/%C2%A76Immersive%C2%A78_%C2%A76Interfaces%C2%A78.zip",
+      "sha256": "5ba0bd517e9b70ab91fbb2e63ac94413fa7f2a2d206351b16dff4198e5acf61d",
+      "layer": "medium",
+      "target_dir": "resourcepacks"
+    }
+  ]
+}

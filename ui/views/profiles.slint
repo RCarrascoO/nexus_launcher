@@ -1,0 +1,186 @@
+import { Theme } from "../theme.slint";
+import { SaneCard, HeaderPill, PillButton } from "../components.slint";
+
+export component ProfilesView inherits VerticalLayout {
+    in-out property <int> selected-profile;
+    in-out property <int> custom-base-profile;
+    in-out property <int> custom-ram-mb;
+    in-out property <string> custom-jvm-args;
+    in property <int> total-ram-mb;
+    in property <bool> is-busy;
+    in property <string> repair-status;
+
+    callback profile-changed(int);
+    callback custom-base-changed(int);
+    callback custom-ram-changed(int);
+    callback custom-jvm-args-changed(string);
+    callback repair-instance();
+
+    spacing: 12px;
+
+    HorizontalLayout {
+        alignment: space-between;
+        HorizontalLayout {
+            spacing: 10px;
+            Text {
+                text: "Perfiles por Capas";
+                font-family: Theme.font-display;
+                font-size: 24px;
+                font-weight: 700;
+                color: Theme.on-surface;
+                vertical-alignment: center;
+            }
+            HeaderPill { text: "Mods oficiales · sin e4mc"; accent: true; }
+        }
+        PillButton {
+            text: "Reparar caché";
+            enabled: !root.is-busy;
+            clicked => { root.repair-instance(); }
+        }
+    }
+
+    if root.repair-status != "" : Rectangle {
+        height: 32px;
+        border-radius: Theme.radius-input;
+        background: Theme.accent-grape-soft;
+        border-width: 1px;
+        border-color: Theme.accent-grape;
+        HorizontalLayout {
+            padding-left: 12px;
+            padding-right: 12px;
+            Text {
+                text: root.repair-status;
+                color: Theme.on-surface;
+                font-size: 12px;
+                font-weight: 600;
+                vertical-alignment: center;
+            }
+        }
+    }
+
+    Flickable {
+        vertical-stretch: 1;
+        content-width: self.width;
+        VerticalLayout {
+            spacing: 10px;
+            padding-right: 6px;
+
+            for p[idx] in [
+                { name: "Low-End", ram: "4 GB -Xmx", desc: "Optimización pura para PCs modestas. Sin shaders ni Distant Horizons." },
+                { name: "Medium", ram: "6 GB -Xmx", desc: "Equilibrio ideal: rendimiento estable + QoL y mejoras visuales ligeras." },
+                { name: "High", ram: "8 GB -Xmx", desc: "Experiencia completa: Distant Horizons, Iris + ComplementaryReimagined y packs visuales." },
+                { name: "Personalizado", ram: "Configurable", desc: "Elige tu capa base oficial (Low-End / Medium / High), ajusta RAM y argumentos JVM opcionales." }
+            ] : SaneCard {
+                border-color: root.selected-profile == idx ? Theme.accent-grape : Theme.border-card;
+                border-width: root.selected-profile == idx ? 2px : 1px;
+
+                TouchArea {
+                    enabled: !root.is-busy;
+                    mouse-cursor: pointer;
+                    clicked => { root.profile-changed(idx); }
+                }
+
+                HorizontalLayout {
+                    padding: 14px;
+                    alignment: space-between;
+                    VerticalLayout {
+                        spacing: 4px;
+                        HorizontalLayout {
+                            spacing: 8px;
+                            Text { text: p.name; color: Theme.on-surface; font-size: 15px; font-weight: 700; }
+                            HeaderPill { text: p.ram; accent: root.selected-profile == idx; }
+                        }
+                        Text { text: p.desc; color: Theme.on-surface-muted; font-size: 12px; wrap: word-wrap; }
+                    }
+                    Text {
+                        text: root.selected-profile == idx ? "● Activo" : "Seleccionar";
+                        color: root.selected-profile == idx ? Theme.mint : Theme.on-surface-muted;
+                        font-size: 12px;
+                        font-weight: 700;
+                        vertical-alignment: center;
+                    }
+                }
+            }
+
+            if root.selected-profile == 3 : SaneCard {
+                VerticalLayout {
+                    padding: 16px;
+                    spacing: 12px;
+
+                    Text {
+                        text: "Ajustes de Perfil Personalizado";
+                        color: Theme.secondary;
+                        font-size: 14px;
+                        font-weight: 700;
+                    }
+
+                    // Base profile selector
+                    HorizontalLayout {
+                        spacing: 8px;
+                        Text { text: "Capa base:"; width: 96px; color: Theme.on-surface-muted; font-size: 12px; vertical-alignment: center; }
+                        for base[bidx] in ["Low-End", "Medium", "High"] : PillButton {
+                            horizontal-stretch: 1;
+                            height: 32px;
+                            text: base;
+                            primary: root.custom-base-profile == bidx;
+                            enabled: !root.is-busy;
+                            clicked => { root.custom-base-changed(bidx); }
+                        }
+                    }
+
+                    // Manual RAM selector
+                    VerticalLayout {
+                        spacing: 6px;
+                        HorizontalLayout {
+                            alignment: space-between;
+                            Text { text: "Memoria RAM (-Xmx)"; color: Theme.on-surface-muted; font-size: 12px; }
+                            Text {
+                                text: Math.round(root.custom-ram-mb / 1024) + " GB  (Sistema: " + Math.round(root.total-ram-mb / 1024) + " GB)";
+                                color: Theme.secondary;
+                                font-size: 12px;
+                                font-weight: 700;
+                            }
+                        }
+                        HorizontalLayout {
+                            spacing: 6px;
+                            for mb in [2048, 4096, 6144, 8192, 10240, 12288] : PillButton {
+                                horizontal-stretch: 1;
+                                height: 32px;
+                                text: (mb / 1024) + " GB";
+                                primary: root.custom-ram-mb == mb;
+                                enabled: !root.is-busy;
+                                clicked => { root.custom-ram-changed(mb); }
+                            }
+                        }
+                    }
+
+                    // Optional JVM args
+                    HorizontalLayout {
+                        spacing: 8px;
+                        Text { text: "Args JVM:"; width: 96px; color: Theme.on-surface-muted; font-size: 12px; vertical-alignment: center; }
+                        Rectangle {
+                            horizontal-stretch: 1;
+                            height: 34px;
+                            border-radius: Theme.radius-input;
+                            background: Theme.surface-elevated;
+                            border-width: 1px;
+                            border-color: Theme.border-card;
+                            HorizontalLayout {
+                                padding-left: 10px;
+                                padding-right: 10px;
+                                TextInput {
+                                    text <=> root.custom-jvm-args;
+                                    color: Theme.on-surface;
+                                    font-size: 12px;
+                                    vertical-alignment: center;
+                                    enabled: !root.is-busy;
+                                    edited => { root.custom-jvm-args-changed(self.text); }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

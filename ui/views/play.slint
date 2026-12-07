@@ -1,0 +1,275 @@
+import { Theme } from "../theme.slint";
+import { SaneCard, HeaderPill, PillButton } from "../components.slint";
+
+export component PlayView inherits VerticalLayout {
+    in-out property <string> nickname;
+    in-out property <int> selected-profile;
+    in property <int> effective-ram-mb;
+    in property <float> music-volume;
+    in property <bool> music-muted;
+    in property <string> status-text;
+    in property <float> progress;
+    in property <bool> is-busy;
+    in property <bool> is-running-mc;
+    in property <string> error-banner;
+    in property <image> cosmic-bg-frame;
+
+    callback play-clicked();
+    callback nickname-changed(string);
+    callback profile-changed(int);
+    callback music-volume-changed(float);
+    callback music-mute-toggled(bool);
+
+    spacing: 14px;
+
+    // Header row
+    HorizontalLayout {
+        alignment: space-between;
+        HorizontalLayout {
+            spacing: 10px;
+            alignment: start;
+            Text {
+                text: "Nexus Cross Worlds 2";
+                font-family: Theme.font-display;
+                font-size: 24px;
+                font-weight: 700;
+                color: Theme.on-surface;
+                vertical-alignment: center;
+            }
+            HeaderPill { text: "Fabric 26.1.2 · Java 25"; accent: true; }
+            HeaderPill { text: "Conexión directa · EasyAuth"; }
+        }
+
+        // Compact Space Music control
+        Rectangle {
+            height: 32px;
+            border-radius: Theme.radius-pill;
+            background: Theme.surface-container;
+            border-width: 1px;
+            border-color: Theme.border-card;
+
+            HorizontalLayout {
+                padding-left: 10px;
+                padding-right: 10px;
+                spacing: 6px;
+                alignment: center;
+
+                TouchArea {
+                    width: 24px;
+                    mouse-cursor: pointer;
+                    clicked => { root.music-mute-toggled(!root.music-muted); }
+                    Text {
+                        text: root.music-muted ? "🔇" : "♪";
+                        color: root.music-muted ? Theme.on-surface-muted : Theme.secondary;
+                        font-size: 14px;
+                        horizontal-alignment: center;
+                        vertical-alignment: center;
+                    }
+                }
+                TouchArea {
+                    width: 22px;
+                    mouse-cursor: pointer;
+                    clicked => { root.music-volume-changed(max(0.0, root.music-volume - 0.1)); }
+                    Text { text: "−"; color: Theme.on-surface; font-size: 14px; horizontal-alignment: center; vertical-alignment: center; }
+                }
+                Text {
+                    text: Math.round(root.music-volume * 100) + "%";
+                    color: Theme.on-surface-muted;
+                    font-size: 11px;
+                    font-weight: 600;
+                    width: 34px;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+                TouchArea {
+                    width: 22px;
+                    mouse-cursor: pointer;
+                    clicked => { root.music-volume-changed(min(1.0, root.music-volume + 0.1)); }
+                    Text { text: "+"; color: Theme.on-surface; font-size: 14px; horizontal-alignment: center; vertical-alignment: center; }
+                }
+            }
+        }
+    }
+
+    // Cosmic Pixel-Art Hero Stage
+    Rectangle {
+        vertical-stretch: 1;
+        border-radius: Theme.radius-card;
+        border-width: 1px;
+        border-color: Theme.border-card;
+        clip: true;
+        background: #121018;
+
+        Image {
+            width: 100%;
+            height: 100%;
+            source: root.cosmic-bg-frame;
+            image-fit: cover;
+            image-rendering: pixelated;
+        }
+
+        // Subtle bottom vignette for legibility
+        Rectangle {
+            width: 100%;
+            height: 100%;
+            background: @linear-gradient(180deg, #0B101A18 0%, #0B101A55 55%, #0B101AE8 100%);
+        }
+
+        VerticalLayout {
+            padding: 24px;
+            alignment: end;
+            spacing: 8px;
+
+            Text {
+                text: "EL PUNTO CERO TE ESPERA";
+                color: #7CC6FF;
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 1.5px;
+            }
+            Text {
+                text: "Dos mundos, una sola grieta.";
+                font-family: Theme.font-display;
+                font-size: 28px;
+                font-weight: 700;
+                color: #F0F4F8;
+            }
+            Text {
+                text: "Instancia aislada con verificación SHA-256 automática, Java 25 gestionado y entrada directa al servidor.";
+                color: #C7D6EA;
+                font-size: 13px;
+            }
+        }
+    }
+
+    // Error banner (if any)
+    if root.error-banner != "" : Rectangle {
+        height: 36px;
+        border-radius: Theme.radius-input;
+        background: Theme.tertiary.transparentize(0.82);
+        border-width: 1px;
+        border-color: Theme.tertiary;
+        HorizontalLayout {
+            padding-left: 14px;
+            padding-right: 14px;
+            Text {
+                text: root.error-banner;
+                color: Theme.tertiary;
+                font-size: 12px;
+                font-weight: 600;
+                vertical-alignment: center;
+            }
+        }
+    }
+
+    // Minecraft Launcher Dock (Nickname + Profile + Play)
+    SaneCard {
+        VerticalLayout {
+            padding: 16px;
+            spacing: 12px;
+
+            HorizontalLayout {
+                spacing: 12px;
+                alignment: space-between;
+
+                // Nickname input
+                VerticalLayout {
+                    width: 220px;
+                    spacing: 4px;
+                    Text { text: "Nickname (Offline)"; color: Theme.on-surface-muted; font-size: 11px; font-weight: 600; }
+                    Rectangle {
+                        height: 38px;
+                        border-radius: Theme.radius-input;
+                        background: Theme.surface-elevated;
+                        border-width: 1px;
+                        border-color: nick-input.has-focus ? Theme.accent-grape : Theme.border-card;
+                        HorizontalLayout {
+                            padding-left: 12px;
+                            padding-right: 12px;
+                            nick-input := TextInput {
+                                text <=> root.nickname;
+                                color: Theme.on-surface;
+                                font-size: 13px;
+                                vertical-alignment: center;
+                                enabled: !root.is-busy;
+                                edited => { root.nickname-changed(self.text); }
+                            }
+                        }
+                    }
+                }
+
+                // Quick profile chips
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    spacing: 4px;
+                    Text {
+                        text: "Perfil activo (" + Math.round(root.effective-ram-mb / 1024) + " GB RAM)";
+                        color: Theme.on-surface-muted;
+                        font-size: 11px;
+                        font-weight: 600;
+                    }
+                    HorizontalLayout {
+                        spacing: 6px;
+                        for item[idx] in ["Low-End", "Medium", "High", "Custom"] : Rectangle {
+                            height: 38px;
+                            horizontal-stretch: 1;
+                            border-radius: Theme.radius-input;
+                            background: root.selected-profile == idx ? Theme.primary : Theme.surface-elevated;
+                            border-width: 1px;
+                            border-color: root.selected-profile == idx ? Theme.primary : Theme.border-card;
+                            TouchArea {
+                                enabled: !root.is-busy;
+                                mouse-cursor: !root.is-busy ? pointer : default;
+                                clicked => { root.profile-changed(idx); }
+                            }
+                            Text {
+                                text: item;
+                                color: root.selected-profile == idx ? Theme.on-primary : Theme.on-surface;
+                                font-size: 12px;
+                                font-weight: 700;
+                                horizontal-alignment: center;
+                                vertical-alignment: center;
+                            }
+                        }
+                    }
+                }
+
+                // Prominent PLAY button
+                VerticalLayout {
+                    alignment: end;
+                    PillButton {
+                        width: 165px;
+                        height: 44px;
+                        mint-style: true;
+                        enabled: !root.is-busy;
+                        text: root.is-running-mc ? "JUGANDO..." : (root.is-busy ? "PREPARANDO..." : "▶  JUGAR");
+                        clicked => { root.play-clicked(); }
+                    }
+                }
+            }
+
+            // Progress bar & live status
+            VerticalLayout {
+                spacing: 6px;
+                Rectangle {
+                    height: 6px;
+                    border-radius: 999px;
+                    background: Theme.surface-elevated;
+                    clip: true;
+                    Rectangle {
+                        x: 0px;
+                        height: 100%;
+                        width: parent.width * clamp(root.progress, 0.0, 1.0);
+                        border-radius: 999px;
+                        background: root.is-running-mc ? Theme.mint : Theme.accent-grape;
+                    }
+                }
+                Text {
+                    text: root.status-text;
+                    color: Theme.on-surface-muted;
+                    font-size: 12px;
+                }
+            }
+        }
+    }
+}

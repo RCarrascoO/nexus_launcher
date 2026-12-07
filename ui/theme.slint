@@ -1,0 +1,32 @@
+import "../assets/fonts/Fraunces-Bold.ttf";
+
+export global Theme {
+    in-out property <bool> dark-mode: true;
+
+    // Deep Cosmic Blue / Cyan-Blue palette (Night / Day)
+    out property <color> surface: dark-mode ? #0F141E : #F2F5FA;
+    out property <color> surface-rail: dark-mode ? #0B0F17 : #E6ECF5;
+    out property <color> surface-container: dark-mode ? #161E2C : #FFFFFF;
+    out property <color> surface-elevated: dark-mode ? #1E283A : #EAF0F8;
+    out property <color> surface-hover: dark-mode ? #26334A : #DCE5F2;
+
+    out property <color> primary: dark-mode ? #F0F4F8 : #1D5FD6;
+    out property <color> on-primary: dark-mode ? #0F141E : #F2F5FA;
+    out property <color> accent-grape: dark-mode ? #2B7FFF : #1D5FD6;
+    out property <color> accent-grape-soft: dark-mode ? #16325C : #DCE9FF;
+    out property <color> secondary: dark-mode ? #7CC6FF : #2F5D9F;
+    out property <color> tertiary: dark-mode ? #E56B73 : #C23846;
+    out property <color> mint: dark-mode ? #5CE0B8 : #1E7A5F;
+    out property <color> on-mint: dark-mode ? #0A241E : #FFFFFF;
+
+    out property <color> on-surface: dark-mode ? #F0F4F8 : #141C2B;
+    out property <color> on-surface-muted: dark-mode ? #93A4BE : #56657D;
+    out property <color> border-card: dark-mode ? #26344B : #D2DCEB;
+
+    // Typography & radii (Sane Material)
+    out property <string> font-display: "Fraunces";
+    out property <length> radius-card: 18px;
+    out property <length> radius-tile: 16px;
+    out property <length> radius-input: 12px;
+    out property <length> radius-pill: 999px;
+}
