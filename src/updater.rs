@@ -1,6 +1,7 @@
+#[cfg(target_os = "windows")]
 use std::path::PathBuf;
 
-use crate::downloader::{DownloadJob, download_file};
+use crate::downloader::{download_file, DownloadJob};
 
 const RELEASES_API_URL: &str =
     "https://api.github.com/repos/RCarrascoO/nexus_launcher/releases/latest";
@@ -61,15 +62,23 @@ pub async fn check_for_update(client: &reqwest::Client) -> Result<Option<UpdateI
         .and_then(|a| a.as_array())
         .ok_or("Release sin assets")?;
 
+    #[cfg(target_os = "windows")]
+    let asset_url = assets
+        .iter()
+        .filter_map(|a| {
+            let name = a.get("name").and_then(|n| n.as_str())?;
+            let url = a.get("browser_download_url").and_then(|u| u.as_str())?;
+            name.ends_with(".exe").then(|| (name, url.to_string()))
+        })
+        .min_by_key(|(name, _)| !name.ends_with("setup-x64.exe"))
+        .map(|(_, url)| url);
+
+    #[cfg(not(target_os = "windows"))]
     let asset_url = assets.iter().find_map(|a| {
         let name = a.get("name").and_then(|n| n.as_str())?;
         let url = a.get("browser_download_url").and_then(|u| u.as_str())?;
-        let matches = if cfg!(target_os = "windows") {
-            name.ends_with(".exe")
-        } else {
-            name.ends_with("linux-x86_64.tar.gz")
-        };
-        matches.then(|| url.to_string())
+        name.ends_with("linux-x86_64.tar.gz")
+            .then(|| url.to_string())
     });
 
     match asset_url {
@@ -136,6 +145,24 @@ pub async fn apply_update(client: &reqwest::Client, info: &UpdateInfo) -> Result
 
     #[cfg(target_os = "windows")]
     {
+        if info.download_url.ends_with("setup-x64.exe") || info.download_url.contains("setup") {
+            let setup_path = std::env::temp_dir().join("nexus_launcher-setup-x64.exe");
+            download_file(
+                client,
+                &DownloadJob {
+                    url: info.download_url.clone(),
+                    dest: setup_path.clone(),
+                    expected_hash: None,
+                },
+            )
+            .await?;
+            std::process::Command::new(&setup_path)
+                .arg("/SILENT")
+                .spawn()
+                .map_err(|e| format!("No se pudo iniciar el instalador: {}", e))?;
+            std::process::exit(0);
+        }
+
         let new_exe = parent.join("nexus_launcher.exe.new");
         let old_exe: PathBuf = parent.join("nexus_launcher.exe.old");
         download_file(
@@ -155,7 +182,7 @@ pub async fn apply_update(client: &reqwest::Client, info: &UpdateInfo) -> Result
     }
 
     #[cfg(not(any(target_os = "linux", target_os = "windows")))]
-    let _ = (client, parent, PathBuf::new());
+    let _ = (client, parent);
 
     Ok(format!(
         "Actualizado a {} — cierra y vuelve a abrir Nexus Launcher.",

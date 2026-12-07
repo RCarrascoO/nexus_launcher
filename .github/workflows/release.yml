@@ -80,6 +80,16 @@ jobs:
           Copy-Item "README.md" -Destination $PORTABLE_DIR
           Compress-Archive -Path "$PORTABLE_DIR\*" -DestinationPath "nexus_launcher-windows-x64-portable.zip" -Force
 
+      - name: Build Inno Setup installer
+        shell: pwsh
+        run: |
+          if (Get-Command iscc -ErrorAction SilentlyContinue) {
+            iscc packaging\windows\installer.iss
+          } else {
+            & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" packaging\windows\installer.iss
+          }
+          Copy-Item "packaging\windows\nexus_launcher-setup-x64.exe" -Destination ".\nexus_launcher-setup-x64.exe"
+
       - name: Upload Windows artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -87,6 +97,7 @@ jobs:
           path: |
             nexus_launcher-windows-x64.exe
             nexus_launcher-windows-x64-portable.zip
+            nexus_launcher-setup-x64.exe
 
   publish-release:
     name: Publish Release to GitHub

@@ -589,6 +589,11 @@ where
 
     let outcome = tokio::task::spawn_blocking(move || -> Result<LaunchOutcome, String> {
         let mut cmd = std::process::Command::new(&java_bin);
+        #[cfg(target_os = "windows")]
+        {
+            use std::os::windows::process::CommandExt;
+            cmd.creation_flags(0x0800_0000);
+        }
         cmd.args(&jvm_args)
             .args(&game_args)
             .current_dir(&game_dir)

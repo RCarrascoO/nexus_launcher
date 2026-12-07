@@ -67,8 +67,8 @@ export component ProfilesView inherits VerticalLayout {
 
             for p[idx] in [
                 { name: "Low-End", ram: "4 GB -Xmx", desc: "Optimización pura para PCs modestas. Sin shaders ni Distant Horizons." },
-                { name: "Medium", ram: "6 GB -Xmx", desc: "Equilibrio ideal: rendimiento estable + QoL y mejoras visuales ligeras." },
-                { name: "High", ram: "8 GB -Xmx", desc: "Experiencia completa: Distant Horizons, Iris + ComplementaryReimagined y packs visuales." },
+                { name: "Medium", ram: "6 GB -Xmx", desc: "Equilibrio ideal: Distant Horizons, QoL y mejoras visuales ligeras (sin shaders)." },
+                { name: "High", ram: "8 GB -Xmx", desc: "Experiencia completa: Iris + shaders ComplementaryReimagined sobre la base de Medium." },
                 { name: "Personalizado", ram: "Configurable", desc: "Elige tu capa base oficial (Low-End / Medium / High), ajusta RAM y argumentos JVM opcionales." }
             ] : SaneCard {
                 border-color: root.selected-profile == idx ? Theme.accent-grape : Theme.border-card;

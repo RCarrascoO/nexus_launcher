@@ -3,6 +3,7 @@ use std::path::{Path, PathBuf};
 use crate::downloader::{download_file, DownloadJob};
 
 const MIN_JAVA_MAJOR: u32 = 25;
+const JAVA_EXE: &str = if cfg!(target_os = "windows") { "java.exe" } else { "java" };
 #[cfg(target_os = "linux")]
 const ADOPTIUM_JRE_URL: &str = "https://api.adoptium.net/v3/binary/latest/25/ga/linux/x64/jre/hotspot/normal/eclipse";
 #[cfg(target_os = "windows")]
@@ -16,7 +17,7 @@ where
 {
     let java_dir = runtime_dir.join("java25");
 
-    if let Some(bin) = find_java_binary(&java_dir, "java") {
+    if let Some(bin) = find_java_binary(&java_dir, JAVA_EXE) {
         if let Some(major) = java_major(&bin).await {
             if major >= MIN_JAVA_MAJOR {
                 on_status("using bundled temurin java");
@@ -47,7 +48,7 @@ where
     extract_archive(&archive, &java_dir)?;
     let _ = std::fs::remove_file(&archive);
 
-    let bin = find_java_binary(&java_dir, "java")
+    let bin = find_java_binary(&java_dir, JAVA_EXE)
         .ok_or_else(|| format!("java binary not found after temurin extraction in {}", java_dir.display()))?;
     make_executable(&bin)?;
 
@@ -69,11 +70,13 @@ pub fn parse_java_major(version_output: &str) -> Option<u32> {
 }
 
 async fn java_major(bin: &Path) -> Option<u32> {
-    let output = tokio::process::Command::new(bin)
-        .arg("-version")
-        .output()
-        .await
-        .ok()?;
+    let mut cmd = tokio::process::Command::new(bin);
+    cmd.arg("-version");
+    #[cfg(target_os = "windows")]
+    {
+        cmd.creation_flags(0x0800_0000);
+    }
+    let output = cmd.output().await.ok()?;
     let stdout = String::from_utf8_lossy(&output.stdout).into_owned();
     let stderr = String::from_utf8_lossy(&output.stderr).into_owned();
     parse_java_major(&format!("{stdout} {stderr}"))
