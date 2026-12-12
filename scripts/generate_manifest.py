@@ -23,7 +23,7 @@ MODRINTH_BATCH_API = "https://api.modrinth.com/v2/version_files"
 MC_VERSION = "26.1.2"
 FABRIC_LOADER = "0.20.1"
 
-EXCLUDED_PREFIXES = ("e4mc",)
+EXCLUDED_PREFIXES = ("e4mc", "waystones", "balm", "blossom", "cyansethome")
 
 LOW_END_PREFIXES = (
     "sodium-fabric",

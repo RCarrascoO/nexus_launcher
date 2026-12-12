@@ -5,7 +5,7 @@
     {
       "filename": "nexus_core-0.0.4.jar",
       "url": "https://github.com/RCarrascoO/nexus_launcher/releases/latest/download/nexus_core-0.0.4.jar",
-      "sha256": "c99ef226ad0e31e264556525797b81a218d2df5bc1189ed64e3a082386fd62d6",
+      "sha256": "2a565bee7a7f6dd5174efa9523fe781f0b5e3bbb8216ab064497eab772e51545",
       "layer": "core",
       "target_dir": "mods"
     },
@@ -48,13 +48,6 @@
       "filename": "axolotl-item-fix-1.1.12.jar",
       "url": "https://cdn.modrinth.com/data/UyUmjIeI/versions/MOeQHM38/axolotl-item-fix-1.1.12.jar",
       "sha256": "883223a576ae4969ff34f3196f76b7b13197b85a57c6867062beeb81c38dff31",
-      "layer": "core",
-      "target_dir": "mods"
-    },
-    {
-      "filename": "balm-fabric-26.1.2-26.1.2.16.jar",
-      "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/sJqLDx6z/balm-fabric-26.1.2-26.1.2.16.jar",
-      "sha256": "e8d093e658aefef8e2b6f4fe9b3ae73da7fcb84593ffbd3f728233fb07f84833",
       "layer": "core",
       "target_dir": "mods"
     },
@@ -790,13 +783,6 @@
       "filename": "voicechat-fabric-2.6.27+26.1.2.jar",
       "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/PVub6ooe/voicechat-fabric-2.6.27%2B26.1.2.jar",
       "sha256": "baec929ec7fda7052beed3911f2ee49d97fe36835190f047d44dfcbf974a9818",
-      "layer": "core",
-      "target_dir": "mods"
-    },
-    {
-      "filename": "waystones-fabric-26.1.2-26.1.2.19.jar",
-      "url": "https://cdn.modrinth.com/data/LOpKHB2A/versions/oCv3D6bm/waystones-fabric-26.1.2-26.1.2.19.jar",
-      "sha256": "26a24b67be1a8daad7f8f9917e44179283a9603ccd972c434d5850accd882b1e",
       "layer": "core",
       "target_dir": "mods"
     },
