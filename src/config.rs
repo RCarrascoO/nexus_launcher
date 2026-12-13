@@ -57,6 +57,7 @@ pub struct AppConfig {
     pub custom_ram_mb: u32,
     pub custom_jvm_args: String,
     pub dark_mode: bool,
+    pub shaders_enabled: bool,
     pub music_volume: f32,
     pub music_muted: bool,
     pub manifest_url: String,
@@ -73,6 +74,7 @@ impl Default for AppConfig {
             custom_ram_mb: 4096,
             custom_jvm_args: "".to_string(),
             dark_mode: true,
+            shaders_enabled: true,
             music_volume: 0.35,
             music_muted: false,
             manifest_url: DEFAULT_MANIFEST_URL.to_string(),
@@ -206,6 +208,15 @@ mod tests {
         assert!(validate_nickname("this_is_way_too_long_for_minecraft").is_err());
         assert!(validate_nickname("Invalid!Nick").is_err());
         assert_eq!(validate_nickname("  TrimMe  ").unwrap(), "TrimMe");
+    }
+
+    #[test]
+    fn test_app_config_missing_shaders_enabled_defaults_true() {
+        // Existing launcher_config.json files predate the shaders toggle: default must be ON
+        // so behavior is unchanged for existing users.
+        let json = r#"{"nickname":"a"}"#;
+        let cfg: AppConfig = serde_json::from_str(json).unwrap();
+        assert!(cfg.shaders_enabled);
     }
 
     #[test]

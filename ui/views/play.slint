@@ -7,6 +7,7 @@ export component PlayView inherits VerticalLayout {
     in property <int> effective-ram-mb;
     in property <float> music-volume;
     in property <bool> music-muted;
+    in-out property <bool> shaders-enabled;
     in property <string> status-text;
     in property <float> progress;
     in property <bool> is-busy;
@@ -21,6 +22,7 @@ export component PlayView inherits VerticalLayout {
     callback profile-changed(int);
     callback music-volume-changed(float);
     callback music-mute-toggled(bool);
+    callback shaders-changed(bool);
     callback apply-update-clicked();
 
     spacing: 14px;
@@ -258,6 +260,46 @@ export component PlayView inherits VerticalLayout {
                                 color: root.selected-profile == idx ? Theme.on-primary : Theme.on-surface;
                                 font-size: 12px;
                                 font-weight: 700;
+                                horizontal-alignment: center;
+                                vertical-alignment: center;
+                            }
+                        }
+                    }
+                }
+
+                // Shader activation toggle (before Play)
+                HorizontalLayout {
+                    alignment: space-between;
+                    spacing: 10px;
+                    Text {
+                        text: "Activar Shaders";
+                        color: Theme.on-surface-muted;
+                        font-size: 12px;
+                        vertical-alignment: center;
+                    }
+                    Rectangle {
+                        height: 28px;
+                        border-radius: Theme.radius-pill;
+                        background: root.shaders-enabled ? Theme.primary : Theme.surface-elevated;
+                        border-width: 1px;
+                        border-color: root.shaders-enabled ? Theme.primary : Theme.border-card;
+                        HorizontalLayout {
+                            Text {
+                                text: root.shaders-enabled ? "Activado" : "Desactivado";
+                                color: root.shaders-enabled ? Theme.on-primary : Theme.on-surface-muted;
+                                font-size: 12px;
+                                font-weight: 600;
+                                vertical-alignment: center;
+                            }
+                        }
+                        TouchArea {
+                            width: 24px;
+                            mouse-cursor: pointer;
+                            clicked => { root.shaders-changed(!root.shaders-enabled); }
+                            Text {
+                                text: root.shaders-enabled ? "✅" : "⛔";
+                                color: Theme.on-surface;
+                                font-size: 14px;
                                 horizontal-alignment: center;
                                 vertical-alignment: center;
                             }

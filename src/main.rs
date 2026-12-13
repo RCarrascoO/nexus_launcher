@@ -135,6 +135,7 @@ fn main() -> Result<(), slint::PlatformError> {
         app.set_effective_ram_mb(compute_display_ram(&c, sys_ram) as i32);
         app.set_music_volume(c.music_volume);
         app.set_music_muted(c.music_muted);
+        app.set_shaders_enabled(c.shaders_enabled);
         app.set_data_dir_path(base_dir.display().to_string().into());
     }
 
@@ -336,6 +337,19 @@ fn main() -> Result<(), slint::PlatformError> {
             audio_ref.set_volume(v);
             if let Some(a) = app_weak.upgrade() {
                 a.set_music_volume(v);
+            }
+        });
+    }
+
+    {
+        let cfg_ref = cfg.clone();
+        let app_weak = app.as_weak();
+        app.on_shaders_changed(move |enabled| {
+            let mut c = cfg_ref.lock().unwrap();
+            c.shaders_enabled = enabled;
+            let _ = save_config(&c);
+            if let Some(a) = app_weak.upgrade() {
+                a.set_shaders_enabled(enabled);
             }
         });
     }

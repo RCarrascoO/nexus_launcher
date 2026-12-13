@@ -504,7 +504,7 @@ where
 
     // Apply strict sync across mods/, shaderpacks/, resourcepacks/
     // Removes any unmanaged .jar / leftover custom dir / files from previous profiles
-    sync_profile_directories(&game_dir, &mod_cache_dir, &selected_entries)?;
+    sync_profile_directories(&game_dir, &mod_cache_dir, &selected_entries, cfg.shaders_enabled)?;
 
     // Step 9: Build JVM + Game args (INV-5, INV-11)
     let requested_ram = if cfg.profile == ProfileTier::Custom {
@@ -654,14 +654,25 @@ fn allowed_target_dir(dir: &str) -> &'static str {
     }
 }
 
-fn iris_properties_with_shaderpack(properties: &str, shader_zip: &str) -> String {
+fn apply_iris_shader_setting(properties: &str, enabled: bool, shader_zip: Option<&str>) -> String {
     let mut lines: Vec<String> = properties.lines().map(str::to_owned).collect();
-    for (key, value) in [("enableShaders=", "enableShaders=true"), ("shaderPack=", &format!("shaderPack={shader_zip}"))] {
-        if let Some(line) = lines.iter_mut().find(|line| line.starts_with(key)) {
-            if key != "shaderPack=" || line == key { *line = value.to_owned(); }
+    // enableShaders is always written explicitly (true/false) so the file is never ambiguous.
+    let enable_line = if enabled { "enableShaders=true" } else { "enableShaders=false" };
+    if let Some(line) = lines.iter_mut().find(|line| line.starts_with("enableShaders=")) {
+        *line = enable_line.to_owned();
+    } else {
+        lines.push(enable_line.to_owned());
+    }
+    if let Some(zip) = shader_zip {
+        let value = format!("shaderPack={zip}");
+        if let Some(line) = lines.iter_mut().find(|line| line.starts_with("shaderPack=")) {
+            if line.trim() == "shaderPack=" { *line = value; }
         } else {
-            lines.push(value.to_owned());
+            lines.push(value);
         }
+    } else {
+        // No shaderpack selected (toggle off, or profile without shaders): drop any shaderPack line.
+        lines.retain(|line| !line.starts_with("shaderPack="));
     }
     format!("{}\n", lines.join("\n"))
 }
@@ -674,6 +685,7 @@ pub fn sync_profile_directories(
     game_dir: &Path,
     mod_cache_dir: &Path,
     selected: &[ModEntry],
+    shaders_enabled: bool,
 ) -> Result<(), String> {
     // Clean up any legacy custom/ subfolder or mirror state
     let legacy_custom = game_dir.join("mods").join("custom");
@@ -732,17 +744,28 @@ pub fn sync_profile_directories(
         }
     }
 
-    if let Some(shader_zip) = selected.iter().find(|entry| entry.target_dir == "shaderpacks" && entry.filename.ends_with(".zip")).map(|entry| entry.filename.as_str()) {
-        let path = game_dir.join("config/iris.properties");
-        ensure_dir(path.parent().unwrap_or(game_dir))?;
-        let properties = match std::fs::read_to_string(&path) {
-            Ok(properties) => properties,
-            Err(error) if error.kind() == std::io::ErrorKind::NotFound => String::new(),
-            Err(error) => return Err(format!("No se pudo leer {}: {}", path.display(), error)),
-        };
-        std::fs::write(&path, iris_properties_with_shaderpack(&properties, shader_zip))
-            .map_err(|error| format!("No se pudo escribir {}: {}", path.display(), error))?;
-    }
+    // Apply the user's shader activation toggle (config field `shaders_enabled`) to
+    // instance/config/iris.properties on every launch. When the toggle is on and the
+    // active profile ships a shaderpack, enableShaders=true + shaderPack=<zip>;
+    // otherwise enableShaders=false and no shaderPack line.
+    let shader_zip_opt = selected
+        .iter()
+        .find(|entry| entry.target_dir == "shaderpacks" && entry.filename.ends_with(".zip"))
+        .map(|entry| entry.filename.clone());
+    let iris_path = game_dir.join("config/iris.properties");
+    ensure_dir(iris_path.parent().unwrap_or(&game_dir))?;
+    let properties = match std::fs::read_to_string(&iris_path) {
+        Ok(properties) => properties,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => String::new(),
+        Err(error) => return Err(format!("No se pudo leer {}: {}", iris_path.display(), error)),
+    };
+    let updated = apply_iris_shader_setting(
+        &properties,
+        shaders_enabled,
+        if shaders_enabled { shader_zip_opt.as_deref() } else { None },
+    );
+    std::fs::write(&iris_path, updated)
+        .map_err(|error| format!("No se pudo escribir {}: {}", iris_path.display(), error))?;
 
     let mut packs = vec!["vanilla".to_string()];
     let preferred = [
@@ -829,9 +852,24 @@ mod tests {
         let _ = std::fs::remove_dir_all(&root); std::fs::create_dir_all(game.join("config")).unwrap();
         std::fs::write(game.join("config/iris.properties"), "shaderPack=\n").unwrap();
         let shader = ModEntry { filename: "ComplementaryReimagined_r5.10.1.zip".into(), url: "".into(), sha256: "".into(), layer: "high".into(), target_dir: "shaderpacks".into() };
-        sync_profile_directories(&game, &cache, &[shader]).unwrap();
+        sync_profile_directories(&game, &cache, &[shader], true).unwrap();
         let properties = std::fs::read_to_string(game.join("config/iris.properties")).unwrap();
         assert!(properties.contains("shaderPack=ComplementaryReimagined_r5.10.1.zip") && properties.contains("enableShaders=true"));
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn disables_shaderpack_in_iris_properties_when_toggle_off() {
+        let root = std::env::temp_dir().join(format!("nexus-iris-off-test-{}", std::process::id()));
+        let game = root.join("instance");
+        let cache = root.join("mod_cache");
+        let _ = std::fs::remove_dir_all(&root); std::fs::create_dir_all(game.join("config")).unwrap();
+        std::fs::write(game.join("config/iris.properties"), "shaderPack=ComplementaryReimagined_r5.10.1.zip\nenableShaders=true\n").unwrap();
+        let shader = ModEntry { filename: "ComplementaryReimagined_r5.10.1.zip".into(), url: "".into(), sha256: "".into(), layer: "high".into(), target_dir: "shaderpacks".into() };
+        sync_profile_directories(&game, &cache, &[shader], false).unwrap();
+        let properties = std::fs::read_to_string(game.join("config/iris.properties")).unwrap();
+        assert!(properties.contains("enableShaders=false"));
+        assert!(!properties.contains("shaderPack="));
         let _ = std::fs::remove_dir_all(&root);
     }
 
@@ -846,14 +884,14 @@ mod tests {
 
         for profile in [crate::config::ProfileTier::Medium, crate::config::ProfileTier::High] {
             let selected = crate::manifest::select_mods_for_profile(&manifest, profile);
-            sync_profile_directories(&game, &cache, &selected).unwrap();
+            sync_profile_directories(&game, &cache, &selected, true).unwrap();
             let options = std::fs::read_to_string(game.join("options.txt")).unwrap();
             assert!(options.contains("file/FreshAnimations_v1.11.2_26.1+.zip"));
             assert!(options.contains("continuity:default"));
         }
 
         let selected = crate::manifest::select_mods_for_profile(&manifest, crate::config::ProfileTier::LowEnd);
-        sync_profile_directories(&game, &cache, &selected).unwrap();
+        sync_profile_directories(&game, &cache, &selected, true).unwrap();
         let options = std::fs::read_to_string(game.join("options.txt")).unwrap();
         assert!(options.contains("resourcePacks:[\"vanilla\"]"));
 
@@ -898,7 +936,7 @@ mod tests {
         std::fs::write(mod_cache_path(&cache, &shader), b"shader-zip").unwrap();
 
         // Sync High
-        sync_profile_directories(&game, &cache, &[core.clone(), dh.clone(), shader.clone()]).unwrap();
+        sync_profile_directories(&game, &cache, &[core.clone(), dh.clone(), shader.clone()], true).unwrap();
         assert!(game.join("mods/nexus_core.jar").is_file());
         assert!(game.join("mods/DistantHorizons.jar").is_file());
         assert!(game.join("shaderpacks/Complementary.zip").is_file());
@@ -906,13 +944,13 @@ mod tests {
         assert!(!game.join("mods/custom").exists());
 
         // Switch High -> Low-End (only core)
-        sync_profile_directories(&game, &cache, &[core.clone()]).unwrap();
+        sync_profile_directories(&game, &cache, &[core.clone()], true).unwrap();
         assert!(game.join("mods/nexus_core.jar").is_file());
         assert!(!game.join("mods/DistantHorizons.jar").exists());
         assert!(!game.join("shaderpacks/Complementary.zip").exists());
 
         // Switch back Low-End -> High (restored from cache without re-download!)
-        sync_profile_directories(&game, &cache, &[core, dh, shader]).unwrap();
+        sync_profile_directories(&game, &cache, &[core, dh, shader], true).unwrap();
         assert!(game.join("mods/DistantHorizons.jar").is_file());
         assert!(game.join("shaderpacks/Complementary.zip").is_file());
 

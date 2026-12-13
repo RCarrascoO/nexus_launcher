@@ -28,6 +28,7 @@ export component AppWindow inherits Window {
     in-out property <string> repair-status: "";
     in-out property <float> music-volume: 0.35;
     in-out property <bool> music-muted: false;
+    in-out property <bool> shaders-enabled: true;
     in-out property <string> data-dir-path: "";
     in-out property <string> status-text: "Listo para jugar · Fabric 26.1.2";
     in-out property <float> progress: 0.0;
@@ -59,6 +60,7 @@ export component AppWindow inherits Window {
     callback theme-toggled(bool);
     callback music-volume-changed(float);
     callback music-mute-toggled(bool);
+    callback shaders-changed(bool);
     callback open-data-dir();
     callback open-crash-log();
     callback refresh-news();
@@ -112,7 +114,7 @@ export component AppWindow inherits Window {
                         border-radius: Theme.radius-pill;
                         background: Theme.surface-elevated;
                         Text {
-                            text: "v0.2.2";
+                            text: "v0.2.3";
                             color: Theme.on-surface-muted;
                             font-size: 10px;
                             font-weight: 700;
@@ -136,6 +138,7 @@ export component AppWindow inherits Window {
                     effective-ram-mb: root.effective-ram-mb;
                     music-volume: root.music-volume;
                     music-muted: root.music-muted;
+                    shaders-enabled <=> root.shaders-enabled;
                     status-text: root.status-text;
                     progress: root.progress;
                     is-busy: root.is-busy;
@@ -149,6 +152,7 @@ export component AppWindow inherits Window {
                     profile-changed(p) => { root.profile-changed(p); }
                     music-volume-changed(v) => { root.music-volume-changed(v); }
                     music-mute-toggled(m) => { root.music-mute-toggled(m); }
+                    shaders-changed(s) => { root.shaders-changed(s); }
                     apply-update-clicked => { root.apply-update-clicked(); }
                 }
 
