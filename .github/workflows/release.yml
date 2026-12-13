@@ -117,6 +117,21 @@ jobs:
           path: release-assets
           merge-multiple: true
 
+      - name: Carry over launcher data assets from previous latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          RELEASE_TAG="${GITHUB_REF#refs/tags/}"
+          PREV=$(gh release list --exclude-drafts --limit 1 --json tagName --jq '.[0].tagName' 2>/dev/null || true)
+          if [ -n "$PREV" ] && [ "$PREV" != "$RELEASE_TAG" ]; then
+            gh release download "$PREV" --dir release-assets --clobber \
+              --pattern 'manifest.json' \
+              --pattern 'news.json' \
+              --pattern '*.jar' \
+              --pattern '*.zip.txt' \
+              --pattern 'Mod.Menu.Helper.zip' || true
+          fi
+
       - name: Publish GitHub Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
