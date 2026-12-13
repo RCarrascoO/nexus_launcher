@@ -267,9 +267,8 @@ export component PlayView inherits VerticalLayout {
                     }
                 }
 
-                // Shader activation toggle (before Play)
+                // Shader activation toggle (row before Play)
                 HorizontalLayout {
-                    alignment: space-between;
                     spacing: 10px;
                     Text {
                         text: "Activar Shaders";
@@ -284,6 +283,10 @@ export component PlayView inherits VerticalLayout {
                         border-width: 1px;
                         border-color: root.shaders-enabled ? Theme.primary : Theme.border-card;
                         HorizontalLayout {
+                            padding-left: 12px;
+                            padding-right: 12px;
+                            spacing: 6px;
+                            alignment: center;
                             Text {
                                 text: root.shaders-enabled ? "Activado" : "Desactivado";
                                 color: root.shaders-enabled ? Theme.on-primary : Theme.on-surface-muted;
@@ -291,17 +294,17 @@ export component PlayView inherits VerticalLayout {
                                 font-weight: 600;
                                 vertical-alignment: center;
                             }
-                        }
-                        TouchArea {
-                            width: 24px;
-                            mouse-cursor: pointer;
-                            clicked => { root.shaders-changed(!root.shaders-enabled); }
-                            Text {
-                                text: root.shaders-enabled ? "✅" : "⛔";
-                                color: Theme.on-surface;
-                                font-size: 14px;
-                                horizontal-alignment: center;
-                                vertical-alignment: center;
+                            TouchArea {
+                                width: 24px;
+                                mouse-cursor: pointer;
+                                clicked => { root.shaders-changed(!root.shaders-enabled); }
+                                Text {
+                                    text: root.shaders-enabled ? "✅" : "⛔";
+                                    color: Theme.on-surface;
+                                    font-size: 14px;
+                                    horizontal-alignment: center;
+                                    vertical-alignment: center;
+                                }
                             }
                         }
                     }
