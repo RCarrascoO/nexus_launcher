@@ -904,6 +904,27 @@
       "sha256": "5ba0bd517e9b70ab91fbb2e63ac94413fa7f2a2d206351b16dff4198e5acf61d",
       "layer": "medium",
       "target_dir": "resourcepacks"
+    },
+    {
+      "filename": "Nullscape_26.1.2_v1.2.20.jar",
+      "url": "https://cdn.modrinth.com/data/LPjGiSO4/versions/qHr8VcwZ/Nullscape_26.1.2_v1.2.20.jar",
+      "sha256": "fcbf81f4a1e683242b269c1d09bf7cd274d58072ce5571c634cb8c5e8f6fe128",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "dungeons-and-taverns-ocean-monument-overhaul-v2.2.jar",
+      "url": "https://cdn.modrinth.com/data/z6GJ3ycD/versions/mJJ8TcJi/dungeons-and-taverns-ocean-monument-overhaul-v2.2.jar",
+      "sha256": "bc5a7a163727c6f462586e2c2b070616c062a479274cb4c5313100fe80bf8ca6",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "HopoBetterUnderwaterRuins-26.1-1.2.7.jar",
+      "url": "https://cdn.modrinth.com/data/BuWCQzqf/versions/JlvyAhFL/HopoBetterUnderwaterRuins-%5B26.1%5D-1.2.7.jar",
+      "sha256": "a3dc8ec7c2e379e26da54df646d341dc11bd1cf3b6ab7384cda7e6c6bb6c8a78",
+      "layer": "core",
+      "target_dir": "mods"
     }
   ]
 }

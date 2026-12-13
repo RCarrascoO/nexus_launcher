@@ -25,6 +25,26 @@ FABRIC_LOADER = "0.20.1"
 
 EXCLUDED_PREFIXES = ("e4mc", "waystones", "balm", "blossom", "cyansethome")
 
+# Exploration mods that are not installed in the local Modrinth profile but must
+# ship in every profile (core layer) to keep the world generation consistent.
+EXTRA_CORE_MODS = (
+    {
+        "filename": "Nullscape_26.1.2_v1.2.20.jar",
+        "url": "https://cdn.modrinth.com/data/LPjGiSO4/versions/qHr8VcwZ/Nullscape_26.1.2_v1.2.20.jar",
+        "sha256": "fcbf81f4a1e683242b269c1d09bf7cd274d58072ce5571c634cb8c5e8f6fe128",
+    },
+    {
+        "filename": "dungeons-and-taverns-ocean-monument-overhaul-v2.2.jar",
+        "url": "https://cdn.modrinth.com/data/z6GJ3ycD/versions/mJJ8TcJi/dungeons-and-taverns-ocean-monument-overhaul-v2.2.jar",
+        "sha256": "bc5a7a163727c6f462586e2c2b070616c062a479274cb4c5313100fe80bf8ca6",
+    },
+    {
+        "filename": "HopoBetterUnderwaterRuins-26.1-1.2.7.jar",
+        "url": "https://cdn.modrinth.com/data/BuWCQzqf/versions/JlvyAhFL/HopoBetterUnderwaterRuins-%5B26.1%5D-1.2.7.jar",
+        "sha256": "a3dc8ec7c2e379e26da54df646d341dc11bd1cf3b6ab7384cda7e6c6bb6c8a78",
+    },
+)
+
 LOW_END_PREFIXES = (
     "sodium-fabric",
     "sodium-extra",
@@ -214,6 +234,21 @@ def build_manifest(profile_dir: Path, nexus_core_jar: Path | None, base_url: str
                 "sha256": s256,
                 "layer": layer,
                 "target_dir": target_dir,
+            }
+        )
+
+    known_filenames = {entry["filename"] for entry in entries}
+    for extra in EXTRA_CORE_MODS:
+        if extra["filename"] in known_filenames:
+            continue
+        known_filenames.add(extra["filename"])
+        entries.append(
+            {
+                "filename": extra["filename"],
+                "url": extra["url"],
+                "sha256": extra["sha256"],
+                "layer": "core",
+                "target_dir": "mods",
             }
         )
 
