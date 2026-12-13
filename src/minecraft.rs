@@ -545,6 +545,11 @@ where
         }
     }
 
+    // Use ZGC instead of Java's default G1GC: Distant Horizons stops logging
+    // "G1 Garbage collector detected" and GC pauses stop causing frame stutter.
+    // Added after custom args so a stray -XX:+UseG1GC cannot override it.
+    jvm_args.push("-XX:+UseZGC".to_string());
+
     jvm_args.push("-cp".to_string());
     jvm_args.push(classpath);
     jvm_args.push(fabric_main_class);
