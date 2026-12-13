@@ -598,9 +598,9 @@
       "target_dir": "mods"
     },
     {
-      "filename": "reeses-sodium-options-fabric-2.2.9+mc26.1.2.jar",
-      "url": "https://cdn.modrinth.com/data/Bh37bMuy/versions/5cMwdl7G/reeses-sodium-options-fabric-2.2.9%2Bmc26.1.2.jar",
-      "sha256": "cb3b8a7c36e24816c4c7966e21264cdc65362682a118bb98df1f14f15e741aca",
+      "filename": "reeses-sodium-options-fabric-2.2.6+mc26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/Bh37bMuy/versions/qeZF1wFJ/reeses-sodium-options-fabric-2.2.6%2Bmc26.1.2.jar",
+      "sha256": "08168737aa1b5a25d9b7614a60f0d5352f9c2baaa4786d09f0d8cdbc4de36391",
       "layer": "low-end",
       "target_dir": "mods"
     },
@@ -682,23 +682,23 @@
       "target_dir": "mods"
     },
     {
-      "filename": "sodium-extra-fabric-0.9.6+mc26.1.2.jar",
-      "url": "https://cdn.modrinth.com/data/PtjYWJkn/versions/JE5hK7a0/sodium-extra-fabric-0.9.6%2Bmc26.1.2.jar",
-      "sha256": "f72611f8c51fc43a068aee11304cc3575f14ed7e6c1cd10f090ec0ccc9211b9f",
+      "filename": "sodium-extra-fabric-0.9.5+mc26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/PtjYWJkn/versions/nP6HUWD1/sodium-extra-fabric-0.9.5%2Bmc26.1.2.jar",
+      "sha256": "4240d76f03f4130919d9cff5ffa8fd0f4e56a35eb4df99505c84300b3ea2c57d",
       "layer": "low-end",
       "target_dir": "mods"
     },
     {
-      "filename": "sodium-fabric-0.9.4+mc26.1.2.jar",
-      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/PpYtWuMk/sodium-fabric-0.9.4%2Bmc26.1.2.jar",
-      "sha256": "d14b8832ca03d7b07f3058dda740922ba16889da39e8de993fded209f954d149",
+      "filename": "sodium-fabric-0.9.2+mc26.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/tZQ3jqnf/sodium-fabric-0.9.2%2Bmc26.1.2.jar",
+      "sha256": "dd19aaf6755788673941329cff855d89870dc9f69363c653c7f5378e799834f3",
       "layer": "low-end",
       "target_dir": "mods"
     },
     {
-      "filename": "sodium-shadowy-path-blocks-fabric-7.0.1.jar",
-      "url": "https://cdn.modrinth.com/data/EIa1eiMm/versions/RuObFGbA/sodium-shadowy-path-blocks-fabric-7.0.1.jar",
-      "sha256": "f1b5ee377c1af8b1829756872cf3de0d232339e40f3974503bd8de5cca9bfc70",
+      "filename": "sodium-shadowy-path-blocks-fabric-7.0.0.jar",
+      "url": "https://cdn.modrinth.com/data/EIa1eiMm/versions/ygm51jhU/sodium-shadowy-path-blocks-fabric-7.0.0.jar",
+      "sha256": "6c4733f6ad65519203e30491e7872fb53431754a4a891ade9db951e07885339f",
       "layer": "low-end",
       "target_dir": "mods"
     },
