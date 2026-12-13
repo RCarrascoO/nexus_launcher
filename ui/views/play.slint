@@ -267,45 +267,34 @@ export component PlayView inherits VerticalLayout {
                     }
                 }
 
-                // Shader activation toggle (row before Play)
-                HorizontalLayout {
-                    spacing: 10px;
+                // Shader activation toggle
+                VerticalLayout {
+                    width: 120px;
+                    spacing: 4px;
                     Text {
-                        text: "Activar Shaders";
+                        text: "Shaders";
                         color: Theme.on-surface-muted;
-                        font-size: 12px;
-                        vertical-alignment: center;
+                        font-size: 11px;
+                        font-weight: 600;
                     }
                     Rectangle {
-                        height: 28px;
-                        border-radius: Theme.radius-pill;
+                        height: 38px;
+                        border-radius: Theme.radius-input;
                         background: root.shaders-enabled ? Theme.primary : Theme.surface-elevated;
                         border-width: 1px;
                         border-color: root.shaders-enabled ? Theme.primary : Theme.border-card;
-                        HorizontalLayout {
-                            padding-left: 12px;
-                            padding-right: 12px;
-                            spacing: 6px;
-                            alignment: center;
-                            Text {
-                                text: root.shaders-enabled ? "Activado" : "Desactivado";
-                                color: root.shaders-enabled ? Theme.on-primary : Theme.on-surface-muted;
-                                font-size: 12px;
-                                font-weight: 600;
-                                vertical-alignment: center;
-                            }
-                            TouchArea {
-                                width: 24px;
-                                mouse-cursor: pointer;
-                                clicked => { root.shaders-changed(!root.shaders-enabled); }
-                                Text {
-                                    text: root.shaders-enabled ? "✅" : "⛔";
-                                    color: Theme.on-surface;
-                                    font-size: 14px;
-                                    horizontal-alignment: center;
-                                    vertical-alignment: center;
-                                }
-                            }
+                        TouchArea {
+                            enabled: !root.is-busy;
+                            mouse-cursor: !root.is-busy ? pointer : default;
+                            clicked => { root.shaders-changed(!root.shaders-enabled); }
+                        }
+                        Text {
+                            text: root.shaders-enabled ? "Activados" : "Desactivados";
+                            color: root.shaders-enabled ? Theme.on-primary : Theme.on-surface-muted;
+                            font-size: 12px;
+                            font-weight: 700;
+                            horizontal-alignment: center;
+                            vertical-alignment: center;
                         }
                     }
                 }
