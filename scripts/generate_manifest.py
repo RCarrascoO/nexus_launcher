@@ -43,6 +43,16 @@ EXTRA_CORE_MODS = (
         "url": "https://cdn.modrinth.com/data/BuWCQzqf/versions/JlvyAhFL/HopoBetterUnderwaterRuins-%5B26.1%5D-1.2.7.jar",
         "sha256": "a3dc8ec7c2e379e26da54df646d341dc11bd1cf3b6ab7384cda7e6c6bb6c8a78",
     },
+    {
+        "filename": "smartbrainlib-fabric-26.1.2-2.0.3.jar",
+        "url": "https://cdn.modrinth.com/data/PuyPazRT/versions/KwJE2YXe/smartbrainlib-fabric-26.1.2-2.0.3.jar",
+        "sha256": "9fac1b22fc8e13ea843a5c15a6e11ee2e8bc9a0f703d621ad3cc4ee9fdcd9de8",
+    },
+    {
+        "filename": "owo-lib-0.13.1+26.1.jar",
+        "url": "https://cdn.modrinth.com/data/ccKDOlHs/versions/HmigD8GL/owo-lib-0.13.1%2B26.1.jar",
+        "sha256": "b475b919b740e47d08f367b3056380bc4b02db414530a73c6fe62eb93c4271af",
+    },
 )
 
 LOW_END_PREFIXES = (
