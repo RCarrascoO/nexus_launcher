@@ -5,7 +5,14 @@
     {
       "filename": "nexus_core-0.0.6.jar",
       "url": "https://github.com/RCarrascoO/nexus_launcher/releases/latest/download/nexus_core-0.0.6.jar",
-      "sha256": "9d23c831ca1c49dd3066d9734e2ae10bfff930e195448360246d70e12be86c69",
+      "sha256": "e9baa874aa25b05efbe4f9745c9b9408637e88e1e0d0bb7ad5aced436357483c",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
+      "filename": "geckolib-fabric-26.1.2-5.5.1.jar",
+      "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/gXL7ILee/geckolib-fabric-26.1.2-5.5.1.jar",
+      "sha256": "63d2519dc13e302da52911727f11ecb7b6bbecc79968751a90bf607273d5f8bc",
       "layer": "core",
       "target_dir": "mods"
     },

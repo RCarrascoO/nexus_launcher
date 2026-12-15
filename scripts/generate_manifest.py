@@ -53,6 +53,11 @@ EXTRA_CORE_MODS = (
         "url": "https://cdn.modrinth.com/data/ccKDOlHs/versions/HmigD8GL/owo-lib-0.13.1%2B26.1.jar",
         "sha256": "b475b919b740e47d08f367b3056380bc4b02db414530a73c6fe62eb93c4271af",
     },
+    {
+        "filename": "geckolib-fabric-26.1.2-5.5.1.jar",
+        "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/gXL7ILee/geckolib-fabric-26.1.2-5.5.1.jar",
+        "sha256": "63d2519dc13e302da52911727f11ecb7b6bbecc79968751a90bf607273d5f8bc",
+    },
 )
 
 LOW_END_PREFIXES = (
