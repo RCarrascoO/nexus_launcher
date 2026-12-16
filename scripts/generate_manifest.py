@@ -23,26 +23,39 @@ MODRINTH_BATCH_API = "https://api.modrinth.com/v2/version_files"
 MC_VERSION = "26.1.2"
 FABRIC_LOADER = "0.20.1"
 
-EXCLUDED_PREFIXES = ("e4mc", "waystones", "balm", "blossom", "cyansethome")
+EXCLUDED_PREFIXES = (
+    "e4mc",
+    "waystones",
+    "balm",
+    "blossom",
+    "cyansethome",
+    # 100% server-side worldgen & mechanics (handled by the dedicated server)
+    "terralith",
+    "nullscape",
+    "dungeons-and-taverns",
+    "hopobetterunderwaterruins",
+    "lithostitched",
+    "clickvillagers",
+    "graves",
+    "polymer",
+    "placeholder-api",
+    "rightclickharvest",
+    "jamlib",
+    "sit!",
+    "otterlib",
+    # Unused / orphan config libraries on client
+    "codxlib",
+    "configmanager",
+    "fzzy_config",
+    "resourcefulconfig",
+    # Replaced by native Punchy! compat packs/mods
+    "enchantment outlines",
+    "better lanterns",
+)
 
-# Exploration mods that are not installed in the local Modrinth profile but must
-# ship in every profile (core layer) to keep the world generation consistent.
+# Client-required libraries/mods that are not installed in the local Modrinth
+# profile but must ship in every profile (core layer) for nexus_core.
 EXTRA_CORE_MODS = (
-    {
-        "filename": "Nullscape_26.1.2_v1.2.20.jar",
-        "url": "https://cdn.modrinth.com/data/LPjGiSO4/versions/qHr8VcwZ/Nullscape_26.1.2_v1.2.20.jar",
-        "sha256": "fcbf81f4a1e683242b269c1d09bf7cd274d58072ce5571c634cb8c5e8f6fe128",
-    },
-    {
-        "filename": "dungeons-and-taverns-ocean-monument-overhaul-v2.2.jar",
-        "url": "https://cdn.modrinth.com/data/z6GJ3ycD/versions/mJJ8TcJi/dungeons-and-taverns-ocean-monument-overhaul-v2.2.jar",
-        "sha256": "bc5a7a163727c6f462586e2c2b070616c062a479274cb4c5313100fe80bf8ca6",
-    },
-    {
-        "filename": "HopoBetterUnderwaterRuins-26.1-1.2.7.jar",
-        "url": "https://cdn.modrinth.com/data/BuWCQzqf/versions/JlvyAhFL/HopoBetterUnderwaterRuins-%5B26.1%5D-1.2.7.jar",
-        "sha256": "a3dc8ec7c2e379e26da54df646d341dc11bd1cf3b6ab7384cda7e6c6bb6c8a78",
-    },
     {
         "filename": "smartbrainlib-fabric-26.1.2-2.0.3.jar",
         "url": "https://cdn.modrinth.com/data/PuyPazRT/versions/KwJE2YXe/smartbrainlib-fabric-26.1.2-2.0.3.jar",
@@ -61,6 +74,7 @@ EXTRA_CORE_MODS = (
 )
 
 LOW_END_PREFIXES = (
+    # Fabulously Optimized performance & fixes
     "sodium-fabric",
     "sodium-extra",
     "sodium-shadowy-path-blocks",
@@ -70,72 +84,91 @@ LOW_END_PREFIXES = (
     "immediatelyfast",
     "entityculling",
     "moreculling",
+    "bbe-",
     "modernfix",
+    "ixeris",
     "dynamic-fps",
     "fastquit",
     "rrls",
-    "ixeris",
     "debugify",
-    "language-reload",
     "mixintrace",
-    "nochatreports",
+    "language-reload",
+    "cwb-",
+    "axolotl-item-fix",
+    "controlling",
+    "searchables",
     "modmenu",
     "morechathistory",
+    "nochatreports",
     "crashassistant",
     "isxander-main-menu-credits",
-    "controlling",
-)
-
-MEDIUM_PREFIXES = (
+    "shogi",
+    # Cozy UI & zero-FPS-cost QoL (also satisfies Field Guide deps)
+    "spatial-gui",
     "jade",
     "appleskin",
     "shulkerboxtooltip",
-    "advancementplaques",
     "betteradvancements",
     "paginatedadvancements",
-    "entity_model_features",
-    "entity_texture_features",
-    "emf_compat_core",
-    "notenoughanimations",
-    "skinlayers3d",
-    "lambdynamiclights",
-    "sound-physics-remastered",
+    "bettermounthud",
     "immersiveoverlays",
     "item_descriptions",
-    "bettermounthud",
-    "travelerstitles",
+    "asphodel_api",
     "zoomify",
+)
+
+MEDIUM_PREFIXES = (
+    # Punchy! native ecosystem & compat
+    "punchy",
+    "dont-punch-my-tacz",
+    "interactivestuff",
+    "enchanted_fishing_line",
+    "jacaranda",
+    "respackopts",
+    "libjf",
+    # 3rd-person animations & EMF Compat
+    "entity_model_features",
+    "entity_texture_features",
+    "emf_compat_",
+    "notenoughanimations",
+    "touch_n_motion",
+    "skinlayers3d",
+    "elytra_physics",
+    "cape-provider",
+    # Camera, HUD & lightweight atmosphere
+    "advancementplaques",
+    "iceberg",
+    "travelerstitles",
+    "yungsapi",
     "continuity",
     "optigui",
     "animatica",
-    "cape-provider",
+    "polytone",
+    "puzzle",
     "cinematic_respawn",
     "controlify",
-    "spatial-gui",
-    "polytone",
-    # Immersion & lightweight visuals (moved from High so Medium is a true middle tier)
+    "do_a_barrel_roll",
+    "cicada-lib",
     "bettergrassify",
     "coolrain",
     "visuality",
     "skyboxify",
-    "fabrishot",
-    "do_a_barrel_roll",
-    "elytra_physics",
+    "lambdynamiclights",
+    "sound-physics-remastered",
     "shouldersurfing",
-    "punchy",
-    "touch_n_motion",
-    "distanthorizons",
 )
 
 HIGH_PREFIXES = (
-    # GPU/LOD tier: Iris + ComplementaryReimagined shaders
+    # Heavy GPU/RAM/LOD tier: Distant Horizons + Iris + ComplementaryReimagined + Fabrishot
+    "distanthorizons",
     "iris",
+    "fabrishot",
 )
 
-MEDIUM_RESOURCEPACK_KEYWORDS = (
-    "freshanimations",
-    "fa+player",
+LOW_END_RESOURCEPACK_KEYWORDS = (
     "immersive",
+    "lowonfire",
+    "fancy crops",
     "sodiumtranslations",
     "chatreportinghelper",
     "mod menu helper",
@@ -190,8 +223,12 @@ def classify_mod(filename: str) -> str | None:
     return "core"
 
 
-def classify_resourcepack(_filename: str) -> str:
-    # All resourcepacks are lightweight visual enhancements -> included from Medium upwards
+def classify_resourcepack(filename: str) -> str | None:
+    low = filename.lower()
+    if any(low.startswith(p) for p in EXCLUDED_PREFIXES):
+        return None
+    if any(k in low for k in LOW_END_RESOURCEPACK_KEYWORDS):
+        return "low-end"
     return "medium"
 
 
@@ -227,7 +264,9 @@ def build_manifest(profile_dir: Path, nexus_core_jar: Path | None, base_url: str
     rp_dir = profile_dir / "resourcepacks"
     if rp_dir.is_dir():
         for pack in sorted(rp_dir.glob("*.zip"), key=lambda p: p.name.lower()):
-            collect(pack, classify_resourcepack(pack.name), "resourcepacks")
+            rp_layer = classify_resourcepack(pack.name)
+            if rp_layer is not None:
+                collect(pack, rp_layer, "resourcepacks")
 
     modrinth_map = lookup_modrinth_urls([item[3] for item in raw_items])
 

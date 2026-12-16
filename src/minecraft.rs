@@ -778,11 +778,23 @@ pub fn sync_profile_directories(
         "§6Immersive§8_§6Interfaces§8.zip",
         "SodiumTranslations.zip",
         "Mod Menu Helper.zip",
+        "ChatReportingHelper.zip",
         "LowOnFire v26.2§8.zip",
-        "Enchantment Outlines.zip",
         "Fancy Crops v1.3.zip",
-        "Better Lanterns v1.3.2 - 26.1.zip",
+        "3D Handheld Lanterns and Torches.zip",
+        "Luminous Lanterns.zip",
+        "Just 3D Potions 1.2.zip",
+        "3D Bow & Arrow.zip",
+        "Refined Buckets 3.0.zip",
+        "Refined Totem.zip",
+        "Animated 3D Wind Charge [1.1].zip",
+        "Punched Backpacks.zip",
         "FreshAnimations_v1.11.2_26.1+.zip",
+    ];
+    let punchy_addons = [
+        "HyperPunchy-v2.8.zip",
+        "Punchy Fix Swimming.zip",
+        "zMezo's Punchy v0.3.zip",
     ];
     let resourcepacks: Vec<&ModEntry> = selected
         .iter()
@@ -799,14 +811,19 @@ pub fn sync_profile_directories(
             packs.push("continuity:default".to_string());
         }
     }
+    if selected.iter().any(|entry| entry.filename.to_lowercase().starts_with("punchy")) {
+        packs.push("punchy:punchy".to_string());
+    }
+    for filename in punchy_addons {
+        if resourcepacks.iter().any(|entry| entry.filename == filename) {
+            packs.push(format!("file/{filename}"));
+        }
+    }
     for entry in &resourcepacks {
         let pack = format!("file/{}", entry.filename);
         if !packs.contains(&pack) {
             packs.push(pack);
         }
-    }
-    if selected.iter().any(|entry| entry.filename.to_lowercase().starts_with("punchy")) {
-        packs.push("punchy:punchy".to_string());
     }
 
     let options_path = game_dir.join("options.txt");
@@ -898,7 +915,9 @@ mod tests {
         let selected = crate::manifest::select_mods_for_profile(&manifest, crate::config::ProfileTier::LowEnd);
         sync_profile_directories(&game, &cache, &selected, true).unwrap();
         let options = std::fs::read_to_string(game.join("options.txt")).unwrap();
-        assert!(options.contains("resourcePacks:[\"vanilla\"]"));
+        assert!(options.contains("file/§6Immersive§8_§6Interfaces§8.zip"));
+        assert!(!options.contains("file/FreshAnimations_v1.11.2_26.1+.zip"));
+        assert!(!options.contains("punchy:punchy"));
 
         let _ = std::fs::remove_dir_all(&root);
     }
