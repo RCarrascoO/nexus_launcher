@@ -5,7 +5,7 @@
     {
       "filename": "nexus_core-0.0.6.jar",
       "url": "https://github.com/RCarrascoO/nexus_launcher/releases/latest/download/nexus_core-0.0.6.jar",
-      "sha256": "d4aae27289cd22ab4848ba556742d3ec9d7e3d44e1177c7bf7aa9b0e35ea8b20",
+      "sha256": "d9495bfeae3c4efd86e9484a05582ec7061875a0de52a7aab755e6abe0264904",
       "layer": "core",
       "target_dir": "mods"
     },
@@ -342,7 +342,7 @@
       "filename": "iris-fabric-1.11.4+mc26.1.2.jar",
       "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/sZbVsl2Q/iris-fabric-1.11.4%2Bmc26.1.2.jar",
       "sha256": "69bdb6899ba006cf91b16565e4445a7a4f331e39b790c81c99626814bf6e22df",
-      "layer": "high",
+      "layer": "medium",
       "target_dir": "mods"
     },
     {
@@ -377,7 +377,7 @@
       "filename": "lambdynamiclights-4.11.3+26.1.2.jar",
       "url": "https://cdn.modrinth.com/data/yBW8D80W/versions/N0qXWn6w/lambdynamiclights-4.11.3%2B26.1.2.jar",
       "sha256": "d6f0a9e322c77a2f7ea920b59cfe0c58e95fc762e169d7d98a95b4581250bdb1",
-      "layer": "medium",
+      "layer": "low-end",
       "target_dir": "mods"
     },
     {
