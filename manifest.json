@@ -738,6 +738,13 @@
       "target_dir": "shaderpacks"
     },
     {
+      "filename": "spatial-gui.json5",
+      "url": "https://github.com/RCarrascoO/nexus_launcher/releases/latest/download/spatial-gui.json5",
+      "sha256": "e3bd4f00650dee144977d133c88995b0fbb3df793c45b2c3b0665f00c6e54196",
+      "layer": "low-end",
+      "target_dir": "config"
+    },
+    {
       "filename": "ChatReportingHelper.zip",
       "url": "https://cdn.modrinth.com/data/tN4E9NfV/versions/mFwAp5xO/ChatReportingHelper.zip",
       "sha256": "029918e9a02bf18cd70a1ea642094457595e824795058b20c4c69bdd027077dc",
