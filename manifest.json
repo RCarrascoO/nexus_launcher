@@ -733,7 +733,7 @@
     {
       "filename": "ComplementaryReimagined_r5.10.1.zip.txt",
       "url": "https://github.com/RCarrascoO/nexus_launcher/releases/latest/download/ComplementaryReimagined_r5.10.1.zip.txt",
-      "sha256": "99b4fab993954362a8384a4ef8a95a0f4413a4789be62c53c99ddc94f633fe94",
+      "sha256": "56d0fe10cffb6377fedb4b90417e8908891ab5d256eea9aa104e9d995750c686",
       "layer": "high",
       "target_dir": "shaderpacks"
     },
