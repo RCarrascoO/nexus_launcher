@@ -70,7 +70,7 @@ pub async fn check_for_update(client: &reqwest::Client) -> Result<Option<UpdateI
             let url = a.get("browser_download_url").and_then(|u| u.as_str())?;
             name.ends_with(".exe").then(|| (name, url.to_string()))
         })
-        .min_by_key(|(name, _)| !name.ends_with("setup-x64.exe"))
+        .min_by_key(|(name, _)| !name.ends_with("windows-x64.exe"))
         .map(|(_, url)| url);
 
     #[cfg(not(target_os = "windows"))]

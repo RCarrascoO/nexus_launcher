@@ -1,7 +1,7 @@
 ; Inno Setup 6 installer for Nexus Launcher
 
 #define MyAppName "Nexus Launcher"
-#define MyAppVersion "0.2.7"
+#define MyAppVersion "0.2.8"
 #define MyAppPublisher "RCarrascoO"
 #define MyAppURL "https://github.com/RCarrascoO/nexus_launcher"
 #define MyAppExeName "nexus_launcher.exe"
@@ -28,6 +28,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
+CloseApplications=yes
 
 [Languages]
 Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"

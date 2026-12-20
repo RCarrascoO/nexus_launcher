@@ -3145,7 +3145,7 @@ dependencies = [
 
 [[package]]
 name = "nexus_launcher"
-version = "0.2.7"
+version = "0.2.8"
 dependencies = [
  "directories",
  "flate2",
