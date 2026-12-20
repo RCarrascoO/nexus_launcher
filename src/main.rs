@@ -282,9 +282,13 @@ fn main() -> Result<(), slint::PlatformError> {
     }
 
     {
-        let dir = base_dir.clone();
+        let cfg_ref = cfg.clone();
         let app_weak = app.as_weak();
         app.on_repair_instance(move || {
+            let dir = {
+                let c = cfg_ref.lock().unwrap();
+                effective_data_dir(&c)
+            };
             let versions = dir.join("versions");
             let mut cleaned = 0usize;
             if let Ok(entries) = std::fs::read_dir(&versions) {
@@ -387,13 +391,25 @@ fn main() -> Result<(), slint::PlatformError> {
         let app_weak = app.as_weak();
         app.on_save_data_dir(move |raw| {
             let trimmed = raw.trim().to_string();
+            let target = if trimmed.is_empty() {
+                data_dir()
+            } else {
+                std::path::PathBuf::from(&trimmed)
+            };
+            if let Err(e) = std::fs::create_dir_all(&target) {
+                if let Some(a) = app_weak.upgrade() {
+                    a.set_update_status(
+                        format!("No se pudo usar esa ruta ({}): {}", target.display(), e).into(),
+                    );
+                }
+                return;
+            }
             let resolved = {
                 let mut c = cfg_ref.lock().unwrap();
                 c.custom_data_dir = trimmed;
                 let _ = save_config(&c);
                 effective_data_dir(&c)
             };
-            let _ = std::fs::create_dir_all(&resolved);
             if let Some(a) = app_weak.upgrade() {
                 a.set_data_dir_path(resolved.display().to_string().into());
                 a.set_update_status(format!("Ruta guardada: {}", resolved.display()).into());
