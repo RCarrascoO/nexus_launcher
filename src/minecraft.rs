@@ -575,15 +575,13 @@ where
         "release".to_string(),
     ];
 
-    let server_addr = if cfg.server_address.trim().is_empty() {
+    // No pasar --quickPlayMultiplayer para aterrizar siempre en el menú principal navideño
+    // (NexusTitleScreen); su botón JUGAR conecta directo al servidor.
+    let _server_addr = if cfg.server_address.trim().is_empty() {
         DEFAULT_SERVER_ADDRESS
     } else {
         cfg.server_address.trim()
     };
-    if !server_addr.is_empty() {
-        game_args.push("--quickPlayMultiplayer".to_string());
-        game_args.push(server_addr.to_string());
-    }
 
     // Step 10: Launch Minecraft outside Slint UI thread with concurrent stdout/stderr drain (INV-6, INV-7)
     emit(

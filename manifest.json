@@ -5,7 +5,7 @@
     {
       "filename": "nexus_core-0.0.6.jar",
       "url": "https://github.com/RCarrascoO/nexus_launcher/releases/latest/download/nexus_core-0.0.6.jar",
-      "sha256": "25dec9ed789e8c07f0a8fb9bc16ea5107ae67f1b98ee843bdde2ac0cf9fb2d75",
+      "sha256": "5dd8035c646d75f7bd62734eefe567c9987049c2f2fa35063b73c088f983ba49",
       "layer": "core",
       "target_dir": "mods"
     },
@@ -497,13 +497,6 @@
       "url": "https://cdn.modrinth.com/data/3qAYkBMB/versions/1mwOQC9K/polytone-26.1.2-6.9.4-fabric.jar",
       "sha256": "1c2b8104c4ff4ecdf55358ca11f54ad3837b79f9ecfd73441889a3076142f237",
       "layer": "medium",
-      "target_dir": "mods"
-    },
-    {
-      "filename": "puffish_skills-0.19.2-26.1-fabric.jar",
-      "url": "https://cdn.modrinth.com/data/hqQqvaa4/versions/Uhs6RdHK/puffish_skills-0.19.2-26.1-fabric.jar",
-      "sha256": "49b36130a856b22518586e8296621ee16be54bdb0009807364d13718c0952d9c",
-      "layer": "core",
       "target_dir": "mods"
     },
     {
