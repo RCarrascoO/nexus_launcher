@@ -129,6 +129,7 @@ jobs:
               --pattern 'news.json' \
               --pattern '*.jar' \
               --pattern '*.zip.txt' \
+              --pattern 'spatial-gui.json5' \
               --pattern 'Mod.Menu.Helper.zip' || true
           fi
 

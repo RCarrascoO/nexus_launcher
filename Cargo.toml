@@ -1,6 +1,6 @@
 [package]
 name = "nexus_launcher"
-version = "0.2.4"
+version = "0.2.5"
 edition = "2021"
 authors = ["RCarrascoO"]
 description = "Launcher multiplataforma (Windows + Linux) para Nexus Cross Worlds 2"
