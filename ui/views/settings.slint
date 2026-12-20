@@ -1,15 +1,18 @@
+import { LineEdit } from "std-widgets.slint";
 import { Theme } from "../theme.slint";
 import { SaneCard, PillButton } from "../components.slint";
 
 export component SettingsView inherits VerticalLayout {
     in-out property <bool> dark-mode;
-    in property <string> data-dir-path;
+    in-out property <string> data-dir-path;
     in property <string> update-available;
     in property <string> update-status;
     in property <bool> update-busy;
 
     callback theme-toggled(bool);
     callback open-data-dir();
+    callback save-data-dir(string);
+    callback reset-data-dir();
     callback open-crash-log();
     callback check-update-clicked();
     callback apply-update-clicked();
@@ -34,7 +37,7 @@ export component SettingsView inherits VerticalLayout {
             VerticalLayout {
                 spacing: 3px;
                 Text {
-                    text: "Nexus Launcher v0.2.4 · " + (root.update-available != "" ? "Disponible " + root.update-available : "Actualizaciones");
+                    text: "Nexus Launcher v0.2.6 · " + (root.update-available != "" ? "Disponible " + root.update-available : "Actualizaciones");
                     color: Theme.on-surface;
                     font-size: 14px;
                     font-weight: 700;
@@ -80,15 +83,25 @@ export component SettingsView inherits VerticalLayout {
     }
 
     SaneCard {
-        HorizontalLayout {
+        VerticalLayout {
             padding: 16px;
-            alignment: space-between;
+            spacing: 10px;
             VerticalLayout {
                 spacing: 3px;
-                Text { text: "Carpeta aislada de instancia"; color: Theme.on-surface; font-size: 14px; font-weight: 700; }
-                Text { text: root.data-dir-path; color: Theme.on-surface-muted; font-size: 12px; }
+                Text { text: "Carpeta de datos e instancia (otro disco)"; color: Theme.on-surface; font-size: 14px; font-weight: 700; }
+                Text { text: "Aquí se guardan la instancia, mods, caché, Java y mundos. Ej: D:\\NexusCW2 o /mnt/juegos/nexuscw2"; color: Theme.on-surface-muted; font-size: 12px; wrap: word-wrap; }
             }
-            PillButton { text: "Abrir carpeta"; clicked => { root.open-data-dir(); } }
+            LineEdit {
+                text <=> root.data-dir-path;
+                placeholder-text: "Ruta personalizada (vacío = predeterminada)";
+            }
+            HorizontalLayout {
+                spacing: 8px;
+                alignment: end;
+                PillButton { text: "Restablecer"; clicked => { root.reset-data-dir(); } }
+                PillButton { text: "Abrir carpeta"; clicked => { root.open-data-dir(); } }
+                PillButton { text: "Guardar ruta"; primary: true; clicked => { root.save-data-dir(root.data-dir-path); } }
+            }
         }
     }
 

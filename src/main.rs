@@ -21,7 +21,7 @@ use slint::{ComponentHandle, ModelRc, SharedString, Timer, TimerMode, VecModel};
 
 use crate::audio::SpaceAudio;
 use crate::config::{
-    AppConfig, ProfileTier, data_dir, effective_ram_mb, load_config, save_config, total_ram_mb,
+    AppConfig, ProfileTier, data_dir, effective_data_dir, effective_ram_mb, load_config, save_config, total_ram_mb,
 };
 use crate::cosmic_bg::CosmicBg;
 use crate::manifest::{RemoteNews, default_news, fetch_manifest, fetch_news};
@@ -136,7 +136,9 @@ fn main() -> Result<(), slint::PlatformError> {
         app.set_music_volume(c.music_volume);
         app.set_music_muted(c.music_muted);
         app.set_shaders_enabled(c.shaders_enabled);
-        app.set_data_dir_path(base_dir.display().to_string().into());
+        let c = cfg.lock().unwrap();
+        let active_dir = effective_data_dir(&c);
+        app.set_data_dir_path(active_dir.display().to_string().into());
     }
 
     // Optional CLI tab/theme override for automated visual QA screenshots
@@ -370,10 +372,50 @@ fn main() -> Result<(), slint::PlatformError> {
     }
 
     {
-        let dir = base_dir.clone();
+        let cfg_ref = cfg.clone();
         app.on_open_data_dir(move || {
+            let dir = {
+                let c = cfg_ref.lock().unwrap();
+                effective_data_dir(&c)
+            };
             let _ = std::fs::create_dir_all(&dir);
             let _ = open::that(&dir);
+        });
+    }
+
+    {
+        let cfg_ref = cfg.clone();
+        let app_weak = app.as_weak();
+        app.on_save_data_dir(move |raw| {
+            let trimmed = raw.trim().to_string();
+            let resolved = {
+                let mut c = cfg_ref.lock().unwrap();
+                c.custom_data_dir = trimmed;
+                let _ = save_config(&c);
+                effective_data_dir(&c)
+            };
+            let _ = std::fs::create_dir_all(&resolved);
+            if let Some(a) = app_weak.upgrade() {
+                a.set_data_dir_path(resolved.display().to_string().into());
+                a.set_update_status(format!("Ruta guardada: {}", resolved.display()).into());
+            }
+        });
+    }
+
+    {
+        let cfg_ref = cfg.clone();
+        let app_weak = app.as_weak();
+        app.on_reset_data_dir(move || {
+            let resolved = {
+                let mut c = cfg_ref.lock().unwrap();
+                c.custom_data_dir.clear();
+                let _ = save_config(&c);
+                effective_data_dir(&c)
+            };
+            if let Some(a) = app_weak.upgrade() {
+                a.set_data_dir_path(resolved.display().to_string().into());
+                a.set_update_status(format!("Ruta restablecida: {}", resolved.display()).into());
+            }
         });
     }
 

@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
 use crate::config::{
-    AppConfig, DEFAULT_SERVER_ADDRESS, ProfileTier, data_dir, effective_ram_mb, offline_uuid,
+    AppConfig, DEFAULT_SERVER_ADDRESS, ProfileTier, effective_data_dir, effective_ram_mb, offline_uuid,
     total_ram_mb, validate_nickname,
 };
 use crate::crash_handler::{CrashDiagnosis, diagnose_minecraft_crash};
@@ -147,7 +147,7 @@ where
     let uuid = offline_uuid(&nick);
 
     // Step 2: Prepare isolated directory tree (INV-10)
-    let base = data_dir();
+    let base = effective_data_dir(&cfg);
     let runtime_dir = base.join("runtime");
     let libraries_dir = base.join("libraries");
     let assets_dir = base.join("assets");

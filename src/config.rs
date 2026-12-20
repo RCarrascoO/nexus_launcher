@@ -63,6 +63,7 @@ pub struct AppConfig {
     pub manifest_url: String,
     pub news_url: String,
     pub server_address: String,
+    pub custom_data_dir: String,
 }
 
 impl Default for AppConfig {
@@ -80,6 +81,7 @@ impl Default for AppConfig {
             manifest_url: DEFAULT_MANIFEST_URL.to_string(),
             news_url: DEFAULT_NEWS_URL.to_string(),
             server_address: DEFAULT_SERVER_ADDRESS.to_string(),
+            custom_data_dir: "".to_string(),
         }
     }
 }
@@ -105,6 +107,14 @@ pub fn data_dir() -> PathBuf {
 
 pub fn config_path() -> PathBuf {
     data_dir().join("launcher_config.json")
+}
+
+pub fn effective_data_dir(cfg: &AppConfig) -> PathBuf {
+    let custom = cfg.custom_data_dir.trim();
+    if !custom.is_empty() {
+        return PathBuf::from(custom);
+    }
+    data_dir()
 }
 
 pub fn load_config() -> AppConfig {
