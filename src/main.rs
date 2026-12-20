@@ -136,7 +136,6 @@ fn main() -> Result<(), slint::PlatformError> {
         app.set_music_volume(c.music_volume);
         app.set_music_muted(c.music_muted);
         app.set_shaders_enabled(c.shaders_enabled);
-        let c = cfg.lock().unwrap();
         let active_dir = effective_data_dir(&c);
         app.set_data_dir_path(active_dir.display().to_string().into());
     }
