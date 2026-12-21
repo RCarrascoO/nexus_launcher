@@ -653,6 +653,8 @@ fn allowed_target_dir(dir: &str) -> &'static str {
     match dir {
         "shaderpacks" => "shaderpacks",
         "resourcepacks" => "resourcepacks",
+        "config" => "config",
+        "config/punchy" => "config/punchy",
         _ => "mods",
     }
 }
@@ -727,6 +729,9 @@ pub fn sync_profile_directories(
     for entry in selected {
         let subdir = allowed_target_dir(&entry.target_dir);
         let dest = game_dir.join(subdir).join(&entry.filename);
+        if let Some(parent) = dest.parent() {
+            ensure_dir(parent)?;
+        }
         let cached = mod_cache_path(mod_cache_dir, entry);
         if !cached.is_file() {
             continue;

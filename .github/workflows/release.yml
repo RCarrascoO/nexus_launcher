@@ -130,6 +130,8 @@ jobs:
               --pattern '*.jar' \
               --pattern '*.zip.txt' \
               --pattern 'spatial-gui.json5' \
+              --pattern 'punchy_config.json' \
+              --pattern 'triggerable-keybindings.json' \
               --pattern 'Mod.Menu.Helper.zip' || true
           fi
 

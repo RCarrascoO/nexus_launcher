@@ -738,6 +738,20 @@
       "target_dir": "config"
     },
     {
+      "filename": "punchy_config.json",
+      "url": "https://github.com/RCarrascoO/nexus_launcher/releases/latest/download/punchy_config.json",
+      "sha256": "93c32e0128d5662bdea3604028e2777b06b1d1e1849185c35b87e96e063fc8a0",
+      "layer": "medium",
+      "target_dir": "config/punchy"
+    },
+    {
+      "filename": "triggerable-keybindings.json",
+      "url": "https://github.com/RCarrascoO/nexus_launcher/releases/latest/download/triggerable-keybindings.json",
+      "sha256": "656d97c2782a219bf2d52a422ecb440846e9b04223023b187792aca7ed8d5fca",
+      "layer": "medium",
+      "target_dir": "config/punchy"
+    },
+    {
       "filename": "ChatReportingHelper.zip",
       "url": "https://cdn.modrinth.com/data/tN4E9NfV/versions/mFwAp5xO/ChatReportingHelper.zip",
       "sha256": "029918e9a02bf18cd70a1ea642094457595e824795058b20c4c69bdd027077dc",
