@@ -752,6 +752,13 @@
       "target_dir": "config/punchy"
     },
     {
+      "filename": "Sparkles_v1.1.12.zip",
+      "url": "https://cdn.modrinth.com/data/HfNmMQ9E/versions/NdrflooY/Sparkles_v1.1.12.zip",
+      "sha256": "e51df43f34098cd89be72ff5361258bd3296074b430bc6cf102e71ea463b0c5d",
+      "layer": "core",
+      "target_dir": "resourcepacks"
+    },
+    {
       "filename": "reimagined_incendium_textures-v1.1.zip",
       "url": "https://cdn.modrinth.com/data/kGrNe0x9/versions/obuSG96e/reimagined_incendium_textures-v1.1.zip",
       "sha256": "7f21d0b543765382ec7242e33f63a434e264e232ba73af3d6557953b0af1d4ae",

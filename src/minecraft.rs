@@ -784,6 +784,7 @@ pub fn sync_profile_directories(
         "Mod Menu Helper.zip",
         "§6Immersive§8_§6Interfaces§8.zip",
         // 2. Contenido y mundo base (core + low-end -> todos los perfiles)
+        "Sparkles_v1.1.12.zip",
         "reimagined_incendium_textures-v1.1.zip",
         "Fancy Crops v1.3.zip",
         "LowOnFire v26.2§8.zip",
