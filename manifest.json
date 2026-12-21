@@ -752,6 +752,13 @@
       "target_dir": "config/punchy"
     },
     {
+      "filename": "reimagined_incendium_textures-v1.1.zip",
+      "url": "https://cdn.modrinth.com/data/kGrNe0x9/versions/obuSG96e/reimagined_incendium_textures-v1.1.zip",
+      "sha256": "7f21d0b543765382ec7242e33f63a434e264e232ba73af3d6557953b0af1d4ae",
+      "layer": "core",
+      "target_dir": "resourcepacks"
+    },
+    {
       "filename": "ChatReportingHelper.zip",
       "url": "https://cdn.modrinth.com/data/tN4E9NfV/versions/mFwAp5xO/ChatReportingHelper.zip",
       "sha256": "029918e9a02bf18cd70a1ea642094457595e824795058b20c4c69bdd027077dc",
