@@ -775,29 +775,35 @@ pub fn sync_profile_directories(
     std::fs::write(&iris_path, updated)
         .map_err(|error| format!("No se pudo escribir {}: {}", iris_path.display(), error))?;
 
+    // Minecraft aplica resourcePacks de izquierda (menor prioridad) a derecha (mayor prioridad).
     let mut packs = vec!["vanilla".to_string()];
     let preferred = [
-        "FA+Player-v1.1.zip",
-        "§6Immersive§8_§6Interfaces§8.zip",
+        // 1. UI / utilidades (low-end -> todos los perfiles)
         "SodiumTranslations.zip",
-        "Mod Menu Helper.zip",
         "ChatReportingHelper.zip",
-        "LowOnFire v26.2§8.zip",
+        "Mod Menu Helper.zip",
+        "§6Immersive§8_§6Interfaces§8.zip",
+        // 2. Contenido y mundo base (core + low-end -> todos los perfiles)
+        "reimagined_incendium_textures-v1.1.zip",
         "Fancy Crops v1.3.zip",
-        "3D Handheld Lanterns and Torches.zip",
+        "LowOnFire v26.2§8.zip",
+        // 3. Ítems 3D y mejoras visuales (medium -> Medium y High)
         "Luminous Lanterns.zip",
+        "3D Handheld Lanterns and Torches.zip",
         "Just 3D Potions 1.2.zip",
         "3D Bow & Arrow.zip",
         "Refined Buckets 3.0.zip",
         "Refined Totem.zip",
         "Animated 3D Wind Charge [1.1].zip",
         "Punched Backpacks.zip",
+        // 4. Animaciones (FA+Player debe ir DESPUÉS de FreshAnimations)
         "FreshAnimations_v1.11.2_26.1+.zip",
+        "FA+Player-v1.1.zip",
     ];
     let punchy_addons = [
         "HyperPunchy-v2.8.zip",
-        "Punchy Fix Swimming.zip",
         "zMezo's Punchy v0.3.zip",
+        "Punchy Fix Swimming.zip",
     ];
     let resourcepacks: Vec<&ModEntry> = selected
         .iter()
