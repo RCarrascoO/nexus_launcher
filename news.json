@@ -1,5 +1,5 @@
 {
-  "chapter": "Capítulo Activo — Nexus Cross Worlds 2",
+  "chapter": "Capítulo 2 — El Despertar del Nether",
   "rules": [
     "1. Teams (8–10 jugadores): una sola afiliación por jugador; prohibido usar multicuentas para sacar ventaja o ampliar claims.",
     "2. Progresión por Capítulos (1, 2, 3): respeta las dimensiones cerradas y el ritmo del capítulo actual (sin Mending en aldeanos ni saltarse progresión).",
@@ -9,6 +9,18 @@
     "6. Convivencia y Moderación (Simple Voice Chat / Ledger): mantén el respeto en chat y voz; todas las acciones quedan registradas y las incidencias se reportan al equipo de moderación."
   ],
   "items": [
+    {
+      "title": "Capítulo 2: Nether (Incendium) y regreso de Slevin",
+      "date": "Nuevo",
+      "tag": "Capítulo 2",
+      "body": "El Nether ya está abierto con Incendium totalmente pre-generado (5000x5000) y sus texturas oficiales (Sparkles + Reimagined) en los 3 perfiles. Además, un cubito morado con cascos blancos apareció en el spawn..."
+    },
+    {
+      "title": "Boombox al hombro (crafteable)",
+      "date": "Nuevo",
+      "tag": "Novedad",
+      "body": "Ya puedes llevar música al hombro o dejarla en el piso: crafteo [Hierro, Redstone, Hierro / Bloque Musical, Tocadiscos, Bloque Musical / Hierro, Hierro, Hierro]. Click Der. ON/OFF, Shift+Click Der. carga/cambia discos."
+    },
     {
       "title": "Bienvenido a Nexus Cross Worlds 2 (Fabric 26.1.2)",
       "date": "Activo",
