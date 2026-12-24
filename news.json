@@ -22,10 +22,10 @@
       "body": "Ya puedes llevar música al hombro o dejarla en el piso: crafteo [Hierro, Redstone, Hierro / Bloque Musical, Tocadiscos, Bloque Musical / Hierro, Hierro, Hierro]. Click Der. ON/OFF, Shift+Click Der. carga/cambia discos."
     },
     {
-      "title": "Discos personalizados (AudioPlayer + Simple Voice Chat)",
+      "title": "Discos personalizados (AudioPlayer + Boombox)",
       "date": "Nuevo",
       "tag": "Audio",
-      "body": "Sostén un disco de música vanilla y usa: /audioplayer url <link_directo.mp3/.ogg/.wav> para subirlo y /audioplayer apply <id> \"<nombre>\" para grabarlo. Funciona en jukeboxes (incluida la del spawn) y en la mochila Traveler's Backpack."
+      "body": "Sostén un disco vanilla y usa /audioplayer url \"<link_directo.mp3/.ogg/.wav>\" (NO links de YouTube; sube tu .mp3 a catbox.moe o Discord con 'Copiar enlace') y /audioplayer apply <id> \"<nombre>\". Suena en jukeboxes, Traveler's Backpack y ahora también en la Boombox."
     },
     {
       "title": "Bienvenido a Nexus Cross Worlds 2 (Fabric 26.1.2)",
