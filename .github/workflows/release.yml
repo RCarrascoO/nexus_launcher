@@ -127,6 +127,7 @@ jobs:
             gh release download "$PREV" --dir release-assets --clobber \
               --pattern 'manifest.json' \
               --pattern 'news.json' \
+              --pattern 'event_state.json' \
               --pattern '*.jar' \
               --pattern '*.zip.txt' \
               --pattern 'spatial-gui.json5' \

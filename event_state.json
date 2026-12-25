@@ -1,0 +1,13 @@
+{
+  "mode": "normal",
+  "title": "NEXUS CROSSWORLDS 2: LILO'S GIFT",
+  "subtitle": "¿Nos vemos?",
+  "phase1_message": "Gracias por jugar a Nexus Cross Worlds 2",
+  "phase2_message": "No creé un mundo para que solo dure un mes.",
+  "footer_message": "El servidor volverá cuando el contador llegue a cero.",
+  "target_iso": "",
+  "target_epoch_ms": 0,
+  "allow_join_at_zero": false,
+  "poll_interval_seconds": 30,
+  "unlock_iso": ""
+}
