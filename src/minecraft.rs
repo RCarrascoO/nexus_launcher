@@ -784,13 +784,12 @@ pub fn sync_profile_directories(
         "Mod Menu Helper.zip",
         "§6Immersive§8_§6Interfaces§8.zip",
         // 2. Contenido y mundo base (core + low-end -> todos los perfiles)
-        "Sparkles_v1.1.12.zip",
         "reimagined_incendium_textures-v1.1.zip",
         "Fancy Crops v1.3.zip",
         "LowOnFire v26.2§8.zip",
         // 3. Ítems 3D y mejoras visuales (medium -> Medium y High)
-        "Luminous Lanterns.zip",
         "3D Handheld Lanterns and Torches.zip",
+        "Luminous Lanterns.zip",
         "Just 3D Potions 1.2.zip",
         "3D Bow & Arrow.zip",
         "Refined Buckets 3.0.zip",
@@ -804,7 +803,12 @@ pub fn sync_profile_directories(
     let punchy_addons = [
         "HyperPunchy-v2.8.zip",
         "zMezo's Punchy v0.3.zip",
+    ];
+    let disabled_packs = [
         "Punchy Fix Swimming.zip",
+    ];
+    let top_packs = [
+        "Sparkles_v1.1.12.zip",
     ];
     let resourcepacks: Vec<&ModEntry> = selected
         .iter()
@@ -830,10 +834,26 @@ pub fn sync_profile_directories(
         }
     }
     for entry in &resourcepacks {
+        if disabled_packs.contains(&entry.filename.as_str())
+            || top_packs.contains(&entry.filename.as_str())
+        {
+            continue;
+        }
         let pack = format!("file/{}", entry.filename);
         if !packs.contains(&pack) {
             packs.push(pack);
         }
+    }
+    for filename in top_packs {
+        if resourcepacks.iter().any(|entry| entry.filename == filename) {
+            packs.push(format!("file/{filename}"));
+        }
+    }
+    if selected
+        .iter()
+        .any(|entry| entry.filename.to_lowercase().starts_with("interactivestuff"))
+    {
+        packs.push("interactivestuff:interactive_resourcepack".to_string());
     }
 
     let options_path = game_dir.join("options.txt");
@@ -920,6 +940,15 @@ mod tests {
             let options = std::fs::read_to_string(game.join("options.txt")).unwrap();
             assert!(options.contains("file/FreshAnimations_v1.11.2_26.1+.zip"));
             assert!(options.contains("continuity:default"));
+            assert!(!options.contains("file/Punchy Fix Swimming.zip"));
+            let handheld_idx = options.find("file/3D Handheld Lanterns and Torches.zip").unwrap();
+            let luminous_idx = options.find("file/Luminous Lanterns.zip").unwrap();
+            assert!(handheld_idx < luminous_idx);
+            let sparkles_idx = options.find("file/Sparkles_v1.1.12.zip").unwrap();
+            let punchy_idx = options.find("punchy:punchy").unwrap();
+            assert!(punchy_idx < sparkles_idx);
+            let interactive_idx = options.find("interactivestuff:interactive_resourcepack").unwrap();
+            assert!(sparkles_idx < interactive_idx);
         }
 
         let selected = crate::manifest::select_mods_for_profile(&manifest, crate::config::ProfileTier::LowEnd);
