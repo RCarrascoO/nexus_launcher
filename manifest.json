@@ -654,6 +654,13 @@
       "target_dir": "mods"
     },
     {
+      "filename": "tru.e-ending-1.1.4d.jar",
+      "url": "https://cdn.modrinth.com/data/MCnBYP0b/versions/A6RPFMyf/tru.e-ending-1.1.4d.jar",
+      "sha256": "b1c02ad08d55bec6eb197a43325429b36799058ffc2d1ad389955b990fffd03e",
+      "layer": "core",
+      "target_dir": "mods"
+    },
+    {
       "filename": "TravelersTitles-26.1.2-Fabric-6.1.0.jar",
       "url": "https://cdn.modrinth.com/data/JtifUr64/versions/lRpJBRMb/TravelersTitles-26.1.2-Fabric-6.1.0.jar",
       "sha256": "250fc4873ab4ddf2febaf13bf91a12aa3984b7f70b2da342d767a6a555c18ccd",
