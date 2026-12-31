@@ -5,7 +5,7 @@
     {
       "filename": "nexus_core-0.0.6.jar",
       "url": "https://github.com/RCarrascoO/nexus_launcher/releases/latest/download/nexus_core-0.0.6.jar",
-      "sha256": "86e3d53761a6e8ac05a366ebbce03d445481e380d048c12fee2cb4f63a653bb3",
+      "sha256": "b1334e6b3ee2870d53ac8c9408f145751a70156a06da1510bc050e7c00cc3d43",
       "layer": "core",
       "target_dir": "mods"
     },
